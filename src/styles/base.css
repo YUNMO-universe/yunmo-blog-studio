@@ -1,46 +1,80 @@
 /* ----------------------------- design tokens ----------------------------- */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+/* ----------------------------- design tokens ----------------------------- */
 :root {
-  --font-sans: "Inter", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Instrument Sans", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
   --font-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", "Cascadia Code", "Noto Sans Mono", Consolas, monospace;
+  --font-display: "Space Grotesk", "Instrument Sans", "Noto Sans SC", "PingFang SC", sans-serif;
 
-  --bg: #f3efe6;
-  --bg-elevated: #fbf8f2;
-  --surface: #fffdf9;
-  --surface-2: #f6f1e7;
-  --surface-hover: #efe8da;
-  --surface-inset: #f1ece1;
-  --ink: #1f231e;
-  --ink-soft: #444a41;
-  --muted: #77796f;
-  --faint: #9b9b90;
-  --line: #e3ddd1;
-  --line-strong: #cec6b7;
-  --accent: #b4442e;
-  --accent-hover: #9c3824;
-  --accent-soft: #f3e0d8;
-  --accent-contrast: #fffaf3;
-  --success: #3c765c;
-  --success-soft: #e2ede5;
+  /* Light: the "Field Notes" mint paper from the blog. Dark: the ink / salt / celadon night from the personal site. */
+  --bg: #f3fbf8;
+  --bg-elevated: #f9fffd;
+  --surface: #ffffff;
+  --surface-2: #eaf7f3;
+  --surface-hover: #e0f1ec;
+  --surface-inset: #e8f4f0;
+  --ink: #08241f;
+  --ink-soft: #1b3b35;
+  --muted: #5b746e;
+  --faint: #8aa39c;
+  --line: rgba(7, 52, 44, 0.12);
+  --line-strong: rgba(7, 52, 44, 0.22);
+  --accent: #0b9494;
+  --accent-hover: #087f82;
+  --accent-soft: rgba(11, 148, 148, 0.1);
+  --accent-contrast: #f6fffd;
+  --seal: #c25738;
+  --gold: #c38b45;
+  --success: #1f7667;
+  --success-soft: #d9f4ed;
   --warning: #a86a1f;
-  --warning-soft: #f6ead4;
-  --danger: #b3362b;
-  --danger-soft: #f7e2de;
-  --info: #426a88;
-  --info-soft: #e4edf3;
-  --sidebar-bg: #1e231e;
-  --sidebar-fg: #ede6d8;
-  --sidebar-muted: #9da394;
-  --sidebar-faint: #70776a;
-  --sidebar-line: rgba(255, 255, 255, 0.09);
-  --sidebar-hover: rgba(255, 255, 255, 0.065);
-  --sidebar-active: rgba(255, 255, 255, 0.115);
+  --warning-soft: #f6ead5;
+  --danger: #b4442e;
+  --danger-soft: #f7e0da;
+  --info: #2563eb;
+  --info-soft: #e4ecff;
+  --sidebar-bg: #061b17;
+  --sidebar-fg: #e8faf4;
+  --sidebar-accent: #38d3c4;
+  --sidebar-muted: #9bb8af;
+  --sidebar-faint: #718d84;
+  --sidebar-line: rgba(206, 250, 236, 0.12);
+  --sidebar-hover: rgba(206, 250, 236, 0.065);
+  --sidebar-active: rgba(206, 250, 236, 0.12);
+  --grid: rgba(7, 52, 44, 0.055);
+  --glow-accent: rgba(11, 148, 148, 0.1);
+  --glow-blue: rgba(37, 99, 235, 0.055);
+  --glow-warm: rgba(194, 87, 56, 0.05);
 
-  --shadow-xs: 0 1px 1px rgba(37, 31, 22, 0.04);
-  --shadow-sm: 0 2px 8px rgba(37, 31, 22, 0.045);
-  --shadow-md: 0 10px 30px rgba(37, 31, 22, 0.07);
-  --shadow-lg: 0 24px 70px rgba(25, 22, 17, 0.16);
-  --ring: 0 0 0 3px rgba(180, 68, 46, 0.17);
+  --shadow-xs: 0 1px 1px rgba(3, 35, 30, 0.04);
+  --shadow-sm: 0 2px 8px rgba(3, 35, 30, 0.05);
+  --shadow-md: 0 10px 30px rgba(3, 35, 30, 0.08);
+  --shadow-lg: 0 24px 70px rgba(2, 25, 21, 0.18);
+  --ring: 0 0 0 3px rgba(11, 148, 148, 0.17);
 
   --radius-xs: 6px;
   --radius-sm: 9px;
@@ -55,22 +89,24 @@
 }
 
 [data-theme="dark"] {
-  --bg: #111410;
-  --bg-elevated: #151914;
-  --surface: #191e17;
-  --surface-2: #20261e;
-  --surface-hover: #252c23;
-  --surface-inset: #151a14;
-  --ink: #ebe5d9;
-  --ink-soft: #c3beaf;
-  --muted: #929486;
-  --faint: #6d7164;
-  --line: #2c3327;
-  --line-strong: #3c4535;
-  --accent: #e27a5e;
-  --accent-hover: #f08b6d;
-  --accent-soft: rgba(226, 122, 94, 0.15);
-  --accent-contrast: #1a120e;
+  --bg: #05110f;
+  --bg-elevated: #081a16;
+  --surface: #0b1f1b;
+  --surface-2: #0e2722;
+  --surface-hover: #12312a;
+  --surface-inset: #081713;
+  --ink: #e8faf4;
+  --ink-soft: #c0ded4;
+  --muted: #7c9b91;
+  --faint: #5f7e75;
+  --line: rgba(206, 250, 236, 0.12);
+  --line-strong: rgba(206, 250, 236, 0.24);
+  --accent: #38d3c4;
+  --accent-hover: #6ee7dc;
+  --accent-soft: rgba(56, 211, 196, 0.12);
+  --accent-contrast: #03201c;
+  --seal: #e17b58;
+  --gold: #d7a25e;
   --success: #7fc09d;
   --success-soft: rgba(87, 157, 118, 0.16);
   --warning: #dfa857;
@@ -79,18 +115,23 @@
   --danger-soft: rgba(190, 70, 55, 0.19);
   --info: #8db6d3;
   --info-soft: rgba(80, 129, 164, 0.17);
-  --sidebar-bg: #0c0f0c;
-  --sidebar-fg: #ede6d8;
-  --sidebar-muted: #878e7f;
-  --sidebar-faint: #5f665a;
-  --sidebar-line: rgba(255, 255, 255, 0.08);
-  --sidebar-hover: rgba(255, 255, 255, 0.055);
-  --sidebar-active: rgba(255, 255, 255, 0.105);
+  --sidebar-bg: #020d0b;
+  --sidebar-fg: #e8faf4;
+  --sidebar-accent: #38d3c4;
+  --sidebar-muted: #8faaa1;
+  --sidebar-faint: #637f76;
+  --sidebar-line: rgba(206, 250, 236, 0.1);
+  --sidebar-hover: rgba(206, 250, 236, 0.055);
+  --sidebar-active: rgba(206, 250, 236, 0.11);
+  --grid: rgba(206, 250, 236, 0.06);
+  --glow-accent: rgba(56, 211, 196, 0.1);
+  --glow-blue: rgba(122, 167, 255, 0.07);
+  --glow-warm: rgba(225, 123, 88, 0.06);
   --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.2);
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.26);
   --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.42);
-  --ring: 0 0 0 3px rgba(226, 122, 94, 0.22);
+  --ring: 0 0 0 3px rgba(56, 211, 196, 0.22);
 }
 
 /* -------------------------------- reset --------------------------------- */
@@ -117,8 +158,12 @@ body {
   color: var(--ink);
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 8% -8%, rgba(180, 68, 46, 0.055), transparent 33rem),
-    radial-gradient(circle at 102% 6%, rgba(90, 116, 82, 0.07), transparent 30rem);
+    radial-gradient(circle at 8% -8%, var(--glow-accent), transparent 34rem),
+    radial-gradient(circle at 104% 4%, var(--glow-blue), transparent 30rem),
+    radial-gradient(circle at 50% 110%, var(--glow-warm), transparent 42rem),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, auto, 58px 58px, 58px 58px;
   background-attachment: fixed;
   font-size: 14px;
   line-height: 1.6;
@@ -133,14 +178,10 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.3;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
-[data-theme="dark"] body::before {
-  opacity: 0.12;
-  mix-blend-mode: screen;
+  background-image: radial-gradient(circle, var(--grid) 1px, transparent 1.2px);
+  background-size: 23px 23px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 88%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 88%);
 }
 
 ::selection {
@@ -299,7 +340,7 @@ hr {
 }
 
 .eyebrow {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -440,12 +481,12 @@ hr {
 .btn--primary {
   background: var(--accent);
   color: var(--accent-contrast);
-  box-shadow: 0 6px 16px rgba(180, 68, 46, 0.2);
+  box-shadow: 0 6px 16px rgba(11, 148, 148, 0.2);
 }
 
 .btn--primary:hover:not(:disabled) {
   background: var(--accent-hover);
-  box-shadow: 0 8px 22px rgba(180, 68, 46, 0.25);
+  box-shadow: 0 8px 22px rgba(11, 148, 148, 0.25);
 }
 
 .btn--secondary {

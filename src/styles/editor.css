@@ -2,8 +2,8 @@
 .editor-page {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 12% 0%, rgba(180, 68, 46, 0.045), transparent 30rem),
-    radial-gradient(circle at 96% 30%, rgba(92, 112, 83, 0.05), transparent 28rem),
+    radial-gradient(circle at 12% 0%, var(--glow-accent), transparent 30rem),
+    radial-gradient(circle at 96% 30%, var(--glow-blue), transparent 28rem),
     var(--bg);
 }
 
@@ -572,8 +572,14 @@
     padding: 0;
   }
 
-  .editor-settings-toggle span {
+  .editor-settings-toggle span,
+  .editor-ai-toggle span {
     display: none;
+  }
+
+  .editor-ai-toggle {
+    width: 36px;
+    padding: 0;
   }
 
   .editor-topbar__right > .btn--primary,

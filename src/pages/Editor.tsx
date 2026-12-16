@@ -31,6 +31,7 @@ import { LogoMark } from '../components/Brand';
 import { ConflictCard } from '../components/ConflictCard';
 import { MarkdownPreview } from '../components/MarkdownPreview';
 import { ImageDialog } from '../components/ImageDialog';
+import { AiAssistDialog } from '../components/AiAssistDialog';
 import { Modal, ConfirmDialog } from '../components/Modal';
 import { TagInput } from '../components/TagInput';
 import { FormField } from '../components/Form';
@@ -92,6 +93,8 @@ export function Editor() {
   const [mode, setMode] = useState<EditorMode>('edit');
   const [imageOpen, setImageOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiSelection, setAiSelection] = useState<{ start: number; end: number } | null>(null);
   const titleRef = useRef<HTMLTextAreaElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const pendingSelection = useRef<[number, number] | null>(null);
@@ -109,6 +112,8 @@ export function Editor() {
     setMode('edit');
     setSettingsOpen(false);
     setImageOpen(false);
+    setAiOpen(false);
+    setAiSelection(null);
   }, [id]);
 
   useEffect(() => {
@@ -238,6 +243,33 @@ export function Editor() {
     setMode('edit');
   };
 
+  const openAi = () => {
+    const textarea = textareaRef.current;
+    if (!textarea) {
+      setAiSelection(null);
+      setAiOpen(true);
+      return;
+    }
+    const start = Math.min(textarea.selectionStart, textarea.selectionEnd);
+    const end = Math.max(textarea.selectionStart, textarea.selectionEnd);
+    setAiSelection(start < end ? { start, end } : null);
+    setAiOpen(true);
+  };
+
+  const applyAi = (value: string, range?: { start: number; end: number }) => {
+    if (!post) return;
+    const current = useStudioStore.getState().posts.find((item) => item.id === post.id);
+    if (!current) return;
+    const next = range
+      ? `${current.content.slice(0, range.start)}${value}${current.content.slice(range.end)}`
+      : value;
+    updatePost(post.id, { content: next });
+    setMode('edit');
+    pendingSelection.current = range
+      ? [range.start, range.start + value.length]
+      : [next.length, next.length];
+  };
+
   const handleTextareaKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Tab') {
       const textarea = event.currentTarget;
@@ -301,6 +333,15 @@ export function Editor() {
               <CheckCircle2 size={14} aria-hidden="true" />
               本地自动保存
             </span>
+            <Button
+              variant="ghost"
+              icon={<Sparkles size={16} />}
+              onClick={openAi}
+              disabled={post.deleted || !post.content.trim()}
+              className="editor-ai-toggle"
+            >
+              AI 优化
+            </Button>
             <Button
               variant="ghost"
               icon={<SlidersHorizontal size={16} />}
@@ -489,6 +530,17 @@ export function Editor() {
         postSlug={post.slug}
         onInsert={handleImageInsert}
       />
+
+      <AiAssistDialog
+        open={aiOpen}
+        onClose={() => setAiOpen(false)}
+        kind="markdown"
+        content={post.content}
+        selection={aiSelection}
+        settingsPath="/settings?focus=ai"
+        onApply={applyAi}
+      />
+
     </div>
   );
 }

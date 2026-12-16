@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_bg">#F3EFE6</color>
-    <color name="surface">#FFFDF9</color>
-    <color name="ink">#1F231E</color>
-    <color name="accent">#B4442E</color>
-    <color name="ic_launcher_background">#1E231E</color>
+    <color name="splash_bg">#F3FBF8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#08241F</color>
+    <color name="accent">#0B9494</color>
+    <color name="ic_launcher_background">#061B17</color>
 </resources>

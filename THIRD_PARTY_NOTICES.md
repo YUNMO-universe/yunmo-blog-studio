@@ -31,4 +31,12 @@ Vite、TypeScript、Vitest、Playwright、Sharp、resedit-js、@electron/asar、
 
 ## 字体
 
-界面使用系统自带的 Noto Sans CJK SC、Noto Serif CJK SC、Microsoft YaHei、PingFang SC 等字体，不分发字体文件。
+界面随应用分发以下拉丁字体（可变字重 woff2），以便与「云墨宇宙」博客及「云墨个人站」保持一致的排版。它们均以 SIL Open Font License 1.1 授权，完整许可证文本位于 `public/licenses/`，并会随安装包分发。
+
+| 字体 | 版权 | 来源 | 许可证 |
+| --- | --- | --- | --- |
+| Space Grotesk | © 2020 The Space Grotesk Project Authors | [floriankarsten/space-grotesk](https://github.com/floriankarsten/space-grotesk) | `OFL-SpaceGrotesk.txt` |
+| Instrument Sans | © 2022 The Instrument Sans Project Authors | [Instrument/instrument-sans](https://github.com/Instrument/instrument-sans) | `OFL-InstrumentSans.txt` |
+| JetBrains Mono | © 2020 The JetBrains Mono Project Authors | [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | `OFL-JetBrainsMono.txt` |
+
+中文界面仍使用系统自带的 Noto Serif CJK SC、Noto Sans CJK SC、Microsoft YaHei、PingFang SC 等字体。

@@ -118,8 +118,8 @@
   padding: 16px 18px;
   overflow-x: auto;
   border-radius: 12px;
-  background: #1c211c;
-  color: #e7e2d5;
+  background: #061a26;
+  color: #e7f4f8;
   font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.75;
@@ -188,7 +188,7 @@
 /* highlight.js tokens, tuned for the ink code background */
 .hljs-comment,
 .hljs-quote {
-  color: #8f9787;
+  color: #6f8b94;
   font-style: italic;
 }
 
@@ -200,7 +200,7 @@
 .hljs-type,
 .hljs-name,
 .hljs-strong {
-  color: #e9a58e;
+  color: #7dd3fc;
 }
 
 .hljs-string,
@@ -208,7 +208,7 @@
 .hljs-addition,
 .hljs-attribute,
 .hljs-meta .hljs-string {
-  color: #b8cc9f;
+  color: #a7f3d0;
 }
 
 .hljs-number,
@@ -219,25 +219,25 @@
 .hljs-link,
 .hljs-selector-attr,
 .hljs-selector-pseudo {
-  color: #d6b983;
+  color: #fbbf24;
 }
 
 .hljs-title,
 .hljs-title.function_,
 .hljs-built_in,
 .hljs-class .hljs-title {
-  color: #9ec2d6;
+  color: #c4b5fd;
 }
 
 .hljs-attr,
 .hljs-property,
 .hljs-params {
-  color: #d6d0bf;
+  color: #93c5fd;
 }
 
 .hljs-meta,
 .hljs-meta .hljs-keyword {
-  color: #c5a57e;
+  color: #94a3b8;
 }
 
 .hljs-deletion {

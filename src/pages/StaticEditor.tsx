@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -7,6 +7,7 @@ import {
   ExternalLink,
   RefreshCw,
   RotateCcw,
+  Sparkles,
   Trash2,
   TriangleAlert,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ import { Button, IconButton } from '../components/Button';
 import { LogoMark } from '../components/Brand';
 import { StaticConflictCard } from '../components/StaticConflictCard';
 import { ConfirmDialog } from '../components/Modal';
+import { AiAssistDialog } from '../components/AiAssistDialog';
 import { Pill } from '../components/StatusPill';
 import { openExternal } from '../lib/native';
 import { staticPageUrl } from '../lib/staticSite';
@@ -38,12 +40,20 @@ export function StaticEditor() {
   const toast = useToast();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiSelection, setAiSelection] = useState<{ start: number; end: number } | null>(null);
+  const contentRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     return () => {
       void useStaticStore.getState().flushNow();
     };
   }, []);
+
+  useEffect(() => {
+    setAiOpen(false);
+    setAiSelection(null);
+  }, [id]);
 
   const pending = useMemo(() => (page ? staticPendingInfo(page) : null), [page]);
 
@@ -72,6 +82,36 @@ export function StaticEditor() {
     window.requestAnimationFrame(() => {
       element.selectionStart = start + 2;
       element.selectionEnd = start + 2;
+    });
+  };
+
+  const openAi = () => {
+    const element = contentRef.current;
+    if (!element) {
+      setAiSelection(null);
+      setAiOpen(true);
+      return;
+    }
+    const start = Math.min(element.selectionStart, element.selectionEnd);
+    const end = Math.max(element.selectionStart, element.selectionEnd);
+    setAiSelection(start < end ? { start, end } : null);
+    setAiOpen(true);
+  };
+
+  const applyAi = (value: string, range?: { start: number; end: number }) => {
+    const current = useStaticStore.getState().pages.find((item) => item.id === page.id);
+    if (!current) return;
+    const next = range
+      ? `${current.content.slice(0, range.start)}${value}${current.content.slice(range.end)}`
+      : value;
+    updatePage(page.id, next);
+    window.requestAnimationFrame(() => {
+      const element = contentRef.current;
+      if (!element) return;
+      const start = range ? range.start : 0;
+      const end = range ? range.start + value.length : next.length;
+      element.focus();
+      element.setSelectionRange(Math.min(start, next.length), Math.min(end, next.length));
     });
   };
 
@@ -122,6 +162,15 @@ export function StaticEditor() {
               <CheckCircle2 size={14} aria-hidden="true" />
               本地自动保存
             </span>
+            <Button
+              variant="ghost"
+              icon={<Sparkles size={16} />}
+              onClick={openAi}
+              disabled={page.deleted || !page.content.trim()}
+              className="editor-ai-toggle"
+            >
+              AI 优化
+            </Button>
             <Button
               variant="secondary"
               icon={<RefreshCw size={16} className={syncing ? 'spin' : ''} />}
@@ -182,6 +231,7 @@ export function StaticEditor() {
             <span>{page.content.split('\n').length} 行 · {page.content.length.toLocaleString('zh-CN')} 字符</span>
           </div>
           <textarea
+            ref={contentRef}
             className="static-source-editor"
             aria-label="HTML 源码"
             value={page.content}
@@ -199,6 +249,16 @@ export function StaticEditor() {
           </p>
         </div>
       </div>
+
+      <AiAssistDialog
+        open={aiOpen}
+        onClose={() => setAiOpen(false)}
+        kind="html"
+        content={page.content}
+        selection={aiSelection}
+        settingsPath="/site/settings?focus=ai"
+        onApply={applyAi}
+      />
 
       <ConfirmDialog
         open={confirmDelete}

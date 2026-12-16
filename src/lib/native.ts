@@ -1,6 +1,7 @@
 import { bytesToBase64 } from './github';
 
 export const TOKEN_KEY = 'yunmo.writer.token';
+export const AI_KEY = 'yunmo.writer.aiKey';
 
 export function hasAndroidBridge(): boolean {
   return typeof window !== 'undefined' && Boolean(window.YunmoNative);
@@ -54,6 +55,46 @@ export async function deleteToken(): Promise<void> {
     return;
   }
   window.localStorage.removeItem(TOKEN_KEY);
+}
+
+export async function readAiKey(): Promise<string | null> {
+  if (hasAndroidBridge()) {
+    const value = window.YunmoNative!.readAiKey();
+    return value?.trim() || null;
+  }
+  if (hasDesktopBridge()) {
+    const value = await window.yunmoDesktop!.readAiKey();
+    return value?.trim() || null;
+  }
+  try {
+    return window.localStorage.getItem(AI_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export async function writeAiKey(value: string): Promise<void> {
+  if (hasAndroidBridge()) {
+    if (!window.YunmoNative!.writeAiKey(value)) throw new Error('无法写入 Android 安全存储。');
+    return;
+  }
+  if (hasDesktopBridge()) {
+    await window.yunmoDesktop!.writeAiKey(value);
+    return;
+  }
+  window.localStorage.setItem(AI_KEY, value);
+}
+
+export async function deleteAiKey(): Promise<void> {
+  if (hasAndroidBridge()) {
+    window.YunmoNative!.deleteAiKey();
+    return;
+  }
+  if (hasDesktopBridge()) {
+    await window.yunmoDesktop!.deleteAiKey();
+    return;
+  }
+  window.localStorage.removeItem(AI_KEY);
 }
 
 export interface SaveResult {
@@ -126,7 +167,7 @@ export function applyThemeToDocument(theme: 'system' | 'light' | 'dark'): boolea
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#121511' : '#f5f1e8');
+  if (meta) meta.setAttribute('content', dark ? '#05110f' : '#f5fbf9');
   setNativeSystemBars(dark);
   return dark;
 }

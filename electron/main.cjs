@@ -31,7 +31,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.github.com https://raw.githubusercontent.com",
+  "connect-src 'self' https://api.github.com https://raw.githubusercontent.com https:",
   "media-src 'self' data: blob:",
   "worker-src 'self' blob:",
   "base-uri 'self'",
@@ -231,7 +231,7 @@ function createWindow() {
     minHeight: 700,
     show: false,
     title: APP_NAME,
-    backgroundColor: '#f3efe6',
+    backgroundColor: '#f3fbf8',
     icon: ICON_PATH,
     autoHideMenuBar: true,
     webPreferences: {
@@ -292,38 +292,40 @@ function createWindow() {
 
 function setupIpc() {
   const vaultFile = path.join(app.getPath('userData'), 'vault.bin');
+  const aiKeyFile = path.join(app.getPath('userData'), 'ai-key.bin');
+
+  async function readEncryptedSecret(file) {
+    if (!safeStorage.isEncryptionAvailable()) throw new Error('系统安全存储当前不可用');
+    if (!fs.existsSync(file)) return null;
+    return safeStorage.decryptString(fs.readFileSync(file));
+  }
+
+  async function writeEncryptedSecret(file, value) {
+    if (typeof value !== 'string') throw new Error('无效的密钥');
+    if (!safeStorage.isEncryptionAvailable()) throw new Error('系统安全存储当前不可用');
+    await fsp.mkdir(path.dirname(file), { recursive: true });
+    await fsp.writeFile(file, safeStorage.encryptString(value), { mode: 0o600 });
+  }
+
+  async function deleteEncryptedSecret(file) {
+    try {
+      await fsp.unlink(file);
+    } catch (error) {
+      if (!error || error.code !== 'ENOENT') throw error;
+    }
+  }
 
   ipcMain.on('app:version', (event) => {
     event.returnValue = app.getVersion();
   });
 
-  ipcMain.handle('vault:read', async () => {
-    try {
-      if (!safeStorage.isEncryptionAvailable()) {
-        throw new Error('系统安全存储当前不可用');
-      }
-      if (!fs.existsSync(vaultFile)) return null;
-      return safeStorage.decryptString(fs.readFileSync(vaultFile));
-    } catch (error) {
-      if (error && error.code === 'ENOENT') return null;
-      throw error;
-    }
-  });
+  ipcMain.handle('vault:read', async () => readEncryptedSecret(vaultFile));
+  ipcMain.handle('vault:write', async (_event, value) => writeEncryptedSecret(vaultFile, value));
+  ipcMain.handle('vault:delete', async () => deleteEncryptedSecret(vaultFile));
 
-  ipcMain.handle('vault:write', async (_event, value) => {
-    if (typeof value !== 'string') throw new Error('无效的令牌');
-    if (!safeStorage.isEncryptionAvailable()) throw new Error('系统安全存储当前不可用');
-    await fsp.mkdir(path.dirname(vaultFile), { recursive: true });
-    await fsp.writeFile(vaultFile, safeStorage.encryptString(value), { mode: 0o600 });
-  });
-
-  ipcMain.handle('vault:delete', async () => {
-    try {
-      await fsp.unlink(vaultFile);
-    } catch (error) {
-      if (!error || error.code !== 'ENOENT') throw error;
-    }
-  });
+  ipcMain.handle('vault:ai:read', async () => readEncryptedSecret(aiKeyFile));
+  ipcMain.handle('vault:ai:write', async (_event, value) => writeEncryptedSecret(aiKeyFile, value));
+  ipcMain.handle('vault:ai:delete', async () => deleteEncryptedSecret(aiKeyFile));
 
   ipcMain.handle('file:save', async (_event, payload) => {
     if (!payload || typeof payload.name !== 'string' || typeof payload.mime !== 'string' || typeof payload.base64 !== 'string') {

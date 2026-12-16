@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
     <radialGradient id="glow" cx="25%" cy="18%" r="85%">
-      <stop offset="0" stop-color="#3c4437"/>
-      <stop offset="0.55" stop-color="#1e241d"/>
-      <stop offset="1" stop-color="#10140f"/>
+      <stop offset="0" stop-color="#123d35"/>
+      <stop offset="0.55" stop-color="#0a2620"/>
+      <stop offset="1" stop-color="#03120f"/>
     </radialGradient>
     <linearGradient id="seal" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#db775c"/>
@@ -11,8 +11,8 @@
     </linearGradient>
   </defs>
   <rect width="1024" height="1024" rx="228" fill="url(#glow)"/>
-  <rect x="99" y="99" width="826" height="826" rx="175" fill="none" stroke="#f5eddf" stroke-opacity=".1" stroke-width="3"/>
-  <text x="512" y="580" text-anchor="middle" dominant-baseline="middle" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif" font-size="650" font-weight="900" fill="#f5eddf">墨</text>
-  <circle cx="772" cy="790" r="72" fill="url(#seal)" stroke="#1c211b" stroke-width="15"/>
-  <circle cx="772" cy="790" r="26" fill="#f5eddf" fill-opacity=".85"/>
+  <rect x="99" y="99" width="826" height="826" rx="175" fill="none" stroke="#ecfff9" stroke-opacity=".12" stroke-width="3"/>
+  <text x="512" y="580" text-anchor="middle" dominant-baseline="middle" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif" font-size="650" font-weight="900" fill="#ecfff9">墨</text>
+  <circle cx="772" cy="790" r="72" fill="url(#seal)" stroke="#04130f" stroke-width="15"/>
+  <circle cx="772" cy="790" r="26" fill="#ecfff9" fill-opacity=".88"/>
 </svg>

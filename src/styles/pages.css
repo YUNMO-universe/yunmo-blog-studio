@@ -4,14 +4,14 @@
   display: flex;
   min-height: 326px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(206, 250, 236, 0.12);
   border-radius: 24px;
   background:
-    radial-gradient(circle at 88% 12%, rgba(190, 92, 68, 0.32), transparent 32%),
-    radial-gradient(circle at 18% 110%, rgba(108, 128, 96, 0.28), transparent 42%),
-    linear-gradient(120deg, #20251f 0%, #171b17 55%, #121611 100%);
-  box-shadow: 0 24px 60px rgba(28, 26, 20, 0.15);
-  color: #f1eadc;
+    radial-gradient(circle at 88% 12%, rgba(56, 211, 196, 0.27), transparent 32%),
+    radial-gradient(circle at 18% 110%, rgba(194, 87, 56, 0.19), transparent 42%),
+    linear-gradient(120deg, #0d2b25 0%, #071a16 55%, #04110f 100%);
+  box-shadow: 0 24px 60px rgba(2, 25, 21, 0.22);
+  color: #e8faf4;
 }
 
 .hero::after {
@@ -19,9 +19,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
-  mix-blend-mode: soft-light;
+  opacity: 0.75;
+  background-image:
+    linear-gradient(to right, rgba(206, 250, 236, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(206, 250, 236, 0.045) 1px, transparent 1px),
+    radial-gradient(circle, rgba(206, 250, 236, 0.18) 1px, transparent 1.2px);
+  background-size: 40px 40px, 40px 40px, 26px 26px;
 }
 
 .hero__content {
@@ -40,7 +43,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 9px;
-  color: rgba(238, 229, 213, 0.55);
+  color: rgba(206, 250, 236, 0.56);
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 550;
   letter-spacing: 0.04em;
@@ -50,12 +54,12 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #d3785f;
+  background: var(--accent);
 }
 
 .hero h1 {
   margin-top: 15px;
-  color: #f8f2e6;
+  color: #f2fffa;
   font-size: clamp(32px, 3.9vw, 48px);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -65,7 +69,7 @@
 .hero p {
   max-width: 570px;
   margin-top: 13px;
-  color: rgba(238, 231, 217, 0.68);
+  color: rgba(206, 250, 236, 0.68);
   font-size: 13px;
   line-height: 1.85;
 }
@@ -78,7 +82,7 @@
 }
 
 .hero__actions .btn--primary {
-  box-shadow: 0 10px 26px rgba(180, 68, 46, 0.35);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 38%, transparent);
 }
 
 .hero__foot {
@@ -86,7 +90,7 @@
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 25px;
-  color: rgba(238, 231, 217, 0.46);
+  color: rgba(206, 250, 236, 0.46);
   font-size: 10.5px;
   letter-spacing: 0.015em;
 }
@@ -111,16 +115,16 @@
   position: absolute;
   width: 240px;
   height: 240px;
-  border: 1px solid rgba(245, 236, 221, 0.16);
+  border: 1px solid rgba(206, 250, 236, 0.16);
   border-radius: 50%;
   box-shadow:
-    0 0 0 28px rgba(246, 237, 223, 0.025),
-    0 0 0 58px rgba(246, 237, 223, 0.017);
+    0 0 0 28px rgba(206, 250, 236, 0.025),
+    0 0 0 58px rgba(206, 250, 236, 0.017);
 }
 
 .hero__glyph {
   position: relative;
-  color: rgba(244, 236, 221, 0.9);
+  color: rgba(220, 255, 246, 0.9);
   font-family: var(--font-serif);
   font-size: 168px;
   font-weight: 900;
@@ -140,7 +144,7 @@
   justify-content: center;
   border: 1.5px solid rgba(245, 232, 214, 0.7);
   border-radius: 5px;
-  background: rgba(190, 73, 52, 0.8);
+  background: var(--seal);
   color: rgba(255, 245, 231, 0.94);
   font-family: var(--font-serif);
   font-size: 10px;
@@ -234,7 +238,7 @@
   gap: 4px;
   margin-top: 12px;
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 38px;
   font-weight: 700;
   letter-spacing: -0.04em;

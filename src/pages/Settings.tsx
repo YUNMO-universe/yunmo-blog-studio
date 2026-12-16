@@ -30,6 +30,7 @@ import { zipSync, strToU8 } from 'fflate';
 import { useStudioStore } from '../store/studio';
 import { APP_VERSION } from '../lib/version';
 import { useToast } from '../components/Toast';
+import { AiSettingsPanel } from '../components/AiSettingsPanel';
 import { PageHeader } from '../components/PageHeader';
 import { Button } from '../components/Button';
 import { FormField, InlineCode } from '../components/Form';
@@ -614,20 +615,22 @@ export function Settings() {
             <ThemeOption
               active={settings.theme === 'light'}
               icon={<Sun size={20} />}
-              title="纸张浅色"
-              description="暖白纸张、墨色文字与朱砂点缀"
+              title="薄荷纸页"
+              description="薄荷纸、青绿文字与网格，取自云墨宇宙博客"
               onClick={() => void applyTheme('light')}
             />
             <ThemeOption
               active={settings.theme === 'dark'}
               icon={<Moon size={20} />}
               title="深夜墨色"
-              description="低亮度深色界面，适合夜间写作"
+              description="深墨底色、青绿光晕与星点，取自云墨个人站"
               onClick={() => void applyTheme('dark')}
             />
           </div>
           {testingTheme ? <p className="settings-saving"><RefreshCw size={13} className="spin" /> 正在应用…</p> : null}
         </section>
+
+        <AiSettingsPanel />
 
         <section className="panel settings-section" id="backup">
           <SectionHead
@@ -700,7 +703,7 @@ export function Settings() {
           <div className="data-row data-row--about">
             <div>
               <strong>关于云墨博客工作台</strong>
-              <p>同时管理个人 Hexo 博客与静态个人站的本地优先管理台：Windows 与 Android 共用同一套界面与同步引擎。</p>
+              <p>同时管理个人 Hexo 博客与静态个人站的本地优先管理台：Windows 与 Android 共用同一套界面、同步引擎与 AI 辅助编辑。</p>
               <div className="about-meta">
                 <span><Info size={13} /> 版本 {APP_VERSION}</span>
                 <span><ShieldCheck size={13} /> MIT License</span>

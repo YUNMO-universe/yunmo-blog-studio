@@ -349,7 +349,7 @@ await shot('dashboard-dark.png');
 // Mobile views share the same seeded local database.
 await page.goto(`${base}#/settings`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(400);
-await page.locator('.theme-option', { hasText: '纸张浅色' }).click();
+await page.locator('.theme-option', { hasText: '薄荷纸页' }).click();
 await page.waitForTimeout(400);
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${base}#/`, { waitUntil: 'networkidle' });

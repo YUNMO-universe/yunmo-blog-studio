@@ -59,6 +59,8 @@ public class MainActivity extends Activity {
     private static final String SECURE_PREFS = "yunmo_secure";
     private static final String TOKEN_PREF = "github_token";
     private static final String TOKEN_KEY_ALIAS = "yunmo_blog_token_v1";
+    private static final String AI_KEY_PREF = "ai_api_key";
+    private static final String AI_KEY_ALIAS = "yunmo_ai_api_key_v1";
     private static final String TOKEN_CIPHER = "AES/GCM/NoPadding";
 
     private WebView webView;
@@ -363,9 +365,9 @@ public class MainActivity extends Activity {
         public String getVersionName() {
             try {
                 PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
-                return info.versionName == null ? "1.1.0" : info.versionName;
+                return info.versionName == null ? "1.2.0" : info.versionName;
             } catch (Exception error) {
-                return "1.1.0";
+                return "1.2.0";
             }
         }
 
@@ -382,6 +384,21 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean deleteSecret() {
             return deleteToken();
+        }
+
+        @JavascriptInterface
+        public String readAiKey() {
+            return readSecureValue(AI_KEY_PREF, AI_KEY_ALIAS);
+        }
+
+        @JavascriptInterface
+        public boolean writeAiKey(String value) {
+            return writeSecureValue(AI_KEY_PREF, AI_KEY_ALIAS, value);
+        }
+
+        @JavascriptInterface
+        public boolean deleteAiKey() {
+            return deleteSecureValue(AI_KEY_PREF, AI_KEY_ALIAS);
         }
 
         @JavascriptInterface
@@ -418,18 +435,18 @@ public class MainActivity extends Activity {
         return getSharedPreferences(SECURE_PREFS, MODE_PRIVATE);
     }
 
-    private SecretKey loadTokenKey(boolean create) throws Exception {
+    private SecretKey loadSecureKey(String alias, boolean create) throws Exception {
         KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
         keyStore.load(null);
-        if (keyStore.containsAlias(TOKEN_KEY_ALIAS)) {
-            return (SecretKey) keyStore.getKey(TOKEN_KEY_ALIAS, null);
+        if (keyStore.containsAlias(alias)) {
+            return (SecretKey) keyStore.getKey(alias, null);
         }
         if (!create) {
             return null;
         }
         KeyGenerator generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
         generator.init(new KeyGenParameterSpec.Builder(
-                TOKEN_KEY_ALIAS,
+                alias,
                 KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT
         )
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
@@ -440,8 +457,8 @@ public class MainActivity extends Activity {
         return generator.generateKey();
     }
 
-    private String readToken() {
-        String stored = securePrefs().getString(TOKEN_PREF, null);
+    private String readSecureValue(String pref, String alias) {
+        String stored = securePrefs().getString(pref, null);
         if (TextUtils.isEmpty(stored)) {
             return null;
         }
@@ -452,7 +469,7 @@ public class MainActivity extends Activity {
         try {
             byte[] iv = Base64.decode(parts[0], Base64.NO_WRAP);
             byte[] cipherText = Base64.decode(parts[1], Base64.NO_WRAP);
-            SecretKey key = loadTokenKey(false);
+            SecretKey key = loadSecureKey(alias, false);
             if (key == null) {
                 return null;
             }
@@ -460,17 +477,17 @@ public class MainActivity extends Activity {
             cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(128, iv));
             return new String(cipher.doFinal(cipherText), StandardCharsets.UTF_8);
         } catch (Exception error) {
-            Log.e(TAG, "Unable to read encrypted token", error);
+            Log.e(TAG, "Unable to read encrypted secret", error);
             return null;
         }
     }
 
-    private boolean writeToken(String value) {
+    private boolean writeSecureValue(String pref, String alias, String value) {
         if (TextUtils.isEmpty(value)) {
-            return deleteToken();
+            return deleteSecureValue(pref, alias);
         }
         try {
-            SecretKey key = loadTokenKey(true);
+            SecretKey key = loadSecureKey(alias, true);
             Cipher cipher = Cipher.getInstance(TOKEN_CIPHER);
             // The key is generated with setRandomizedEncryptionRequired(true), so the
             // Keystore must generate the IV. Supplying one ourselves makes init fail.
@@ -483,25 +500,37 @@ public class MainActivity extends Activity {
             String stored = Base64.encodeToString(iv, Base64.NO_WRAP)
                     + "."
                     + Base64.encodeToString(cipherText, Base64.NO_WRAP);
-            return securePrefs().edit().putString(TOKEN_PREF, stored).commit();
+            return securePrefs().edit().putString(pref, stored).commit();
         } catch (Exception error) {
-            Log.e(TAG, "Unable to store encrypted token", error);
+            Log.e(TAG, "Unable to store encrypted secret", error);
             return false;
         }
     }
 
-    private boolean deleteToken() {
-        boolean saved = securePrefs().edit().remove(TOKEN_PREF).commit();
+    private boolean deleteSecureValue(String pref, String alias) {
+        boolean saved = securePrefs().edit().remove(pref).commit();
         try {
             KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
             keyStore.load(null);
-            if (keyStore.containsAlias(TOKEN_KEY_ALIAS)) {
-                keyStore.deleteEntry(TOKEN_KEY_ALIAS);
+            if (keyStore.containsAlias(alias)) {
+                keyStore.deleteEntry(alias);
             }
         } catch (Exception error) {
-            Log.e(TAG, "Unable to delete token key", error);
+            Log.e(TAG, "Unable to delete secret key", error);
         }
         return saved;
+    }
+
+    private String readToken() {
+        return readSecureValue(TOKEN_PREF, TOKEN_KEY_ALIAS);
+    }
+
+    private boolean writeToken(String value) {
+        return writeSecureValue(TOKEN_PREF, TOKEN_KEY_ALIAS, value);
+    }
+
+    private boolean deleteToken() {
+        return deleteSecureValue(TOKEN_PREF, TOKEN_KEY_ALIAS);
     }
 
     private String saveToDownloads(String name, String mime, String base64) {

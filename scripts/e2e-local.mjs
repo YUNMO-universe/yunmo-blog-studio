@@ -114,7 +114,7 @@ await page.waitForTimeout(300);
 await page.locator('.theme-option', { hasText: '深夜墨色' }).click();
 await page.waitForTimeout(300);
 assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-await page.locator('.theme-option', { hasText: '纸张浅色' }).click();
+await page.locator('.theme-option', { hasText: '薄荷纸页' }).click();
 await page.waitForTimeout(300);
 assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
 console.log('9. theme switch works');
@@ -133,8 +133,7 @@ console.log('10. JSON backup exported, no token');
 await page.locator('input[type=file][accept*="json"]').setInputFiles(downloadPath);
 await page.waitForTimeout(300);
 await page.getByRole('button', { name: '恢复备份' }).click();
-await page.waitForTimeout(900);
-assert.match(await page.locator('.toast-stack').innerText(), /备份已恢复/);
+await page.waitForFunction(() => document.querySelector('.toast-stack')?.textContent?.includes('备份已恢复'), null, { timeout: 10000 });
 console.log('11. backup restored');
 
 await page.goto(base + '#/posts', { waitUntil: 'networkidle' });

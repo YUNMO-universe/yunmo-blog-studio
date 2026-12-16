@@ -6,6 +6,9 @@ interface AndroidNativeBridge {
   readSecret(): string | null;
   writeSecret(value: string): boolean;
   deleteSecret(): boolean;
+  readAiKey(): string | null;
+  writeAiKey(value: string): boolean;
+  deleteAiKey(): boolean;
   saveFile(name: string, mime: string, base64: string): string;
   openExternal(url: string): void;
   setSystemBars(dark: boolean): void;
@@ -22,6 +25,9 @@ interface DesktopBridge {
   readSecret(): Promise<string | null>;
   writeSecret(value: string): Promise<void>;
   deleteSecret(): Promise<void>;
+  readAiKey(): Promise<string | null>;
+  writeAiKey(value: string): Promise<void>;
+  deleteAiKey(): Promise<void>;
   saveFile(name: string, mime: string, base64: string): Promise<{ ok: boolean; path?: string; canceled?: boolean; message?: string }>;
   openExternal(url: string): Promise<void>;
   setSystemBars(dark: boolean): Promise<void>;

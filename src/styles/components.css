@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(12, 14, 11, 0.5);
+  background: rgba(2, 20, 16, 0.55);
   backdrop-filter: blur(6px) saturate(90%);
   animation: fade-in 0.18s ease both;
 }
@@ -230,7 +230,7 @@
 
 .post-row__date strong {
   color: var(--ink-soft);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 23px;
   font-weight: 700;
   line-height: 1;
@@ -841,8 +841,8 @@
   overflow: hidden;
   padding: 30px;
   background:
-    radial-gradient(circle at 16% 10%, rgba(180, 68, 46, 0.09), transparent 34rem),
-    radial-gradient(circle at 86% 90%, rgba(79, 107, 73, 0.11), transparent 35rem),
+    radial-gradient(circle at 16% 10%, var(--glow-accent), transparent 34rem),
+    radial-gradient(circle at 86% 90%, var(--glow-blue), transparent 35rem),
     var(--bg);
 }
 

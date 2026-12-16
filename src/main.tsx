@@ -7,5 +7,6 @@ import './styles/pages.css';
 import './styles/editor.css';
 import './styles/markdown.css';
 import './styles/static.css';
+import './styles/ai.css';
 
 createRoot(document.getElementById('root')!).render(<App />);
