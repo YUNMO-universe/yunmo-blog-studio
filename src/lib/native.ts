@@ -155,7 +155,9 @@ export function shareTextNative(text: string): void {
   if (hasAndroidBridge()) window.YunmoNative!.shareText(text);
 }
 
-export function onDesktopMenu(callback: (type: 'new-post' | 'sync' | 'settings' | 'about') => void): () => void {
+export function onDesktopMenu(
+  callback: (type: 'new-post' | 'import-local' | 'sync' | 'settings' | 'about') => void,
+): () => void {
   if (!hasDesktopBridge()) return () => undefined;
   window.yunmoDesktop!.onMenu((event) => callback(event.type));
   return () => window.yunmoDesktop!.offMenu();

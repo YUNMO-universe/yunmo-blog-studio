@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FileCode2, FileText, LoaderCircle, NotebookPen, Plus } from 'lucide-react';
+import { FileCode2, FileText, LoaderCircle, NotebookPen, Plus, Sparkles } from 'lucide-react';
 import { Modal } from './Modal';
 import { Button } from './Button';
 import { FormField } from './Form';
 import { useToast } from './Toast';
 import { useAddDialogStore } from '../store/addDialog';
+import { useImportDialogStore } from '../store/importDialog';
 import { useStudioStore } from '../store/studio';
 import { useStaticStore } from '../store/staticStudio';
 import { normalizeDir } from '../lib/paths';
@@ -20,6 +21,10 @@ const BLOG_LOCATIONS: { value: BlogLocation; label: string; hint: string }[] = [
   { value: 'published', label: '已发布', hint: '写入 source/_posts，同步后直接生成文章' },
 ];
 
+function draftLabel(target: 'blog' | 'site'): string {
+  return target === 'blog' ? '博客文章' : '个人站页面';
+}
+
 export function AddContentDialog() {
   const navigate = useNavigate();
   const toast = useToast();
@@ -27,6 +32,7 @@ export function AddContentDialog() {
   const target = useAddDialogStore((state) => state.target);
   const closeAdd = useAddDialogStore((state) => state.closeAdd);
   const setTarget = useAddDialogStore((state) => state.setTarget);
+  const openImport = useImportDialogStore((state) => state.openImport);
 
   const blogReady = useStudioStore((state) => state.ready);
   const siteReady = useStaticStore((state) => state.ready);
@@ -197,6 +203,24 @@ export function AddContentDialog() {
             <FileCode2 size={14} /> 个人站文件
           </button>
         </div>
+
+        <button
+          type="button"
+          className="add-content__import"
+          onClick={() => {
+            if (submitting) return;
+            closeAdd();
+            openImport(target);
+          }}
+          disabled={submitting}
+        >
+          <span className="add-content__import-icon"><Sparkles size={15} /></span>
+          <span>
+            <strong>从本地文件或文件夹 AI 生成</strong>
+            <small>上传本地文档，自动解析成{draftLabel(target)}，无需从空白开始</small>
+          </span>
+          <span aria-hidden="true">→</span>
+        </button>
 
         {!ready ? (
           <div className="add-content__loading">

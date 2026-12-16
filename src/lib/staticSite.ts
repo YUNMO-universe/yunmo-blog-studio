@@ -268,6 +268,7 @@ export function buildNewStaticPageContent({
   title,
   description,
   now,
+  bodyHtml,
 }: {
   pages: StaticPage[];
   settings: StaticSettings;
@@ -275,6 +276,8 @@ export function buildNewStaticPageContent({
   title: string;
   description: string;
   now: string;
+  /** Optional pre-rendered inner HTML for the article/page body (e.g. AI generated). */
+  bodyHtml?: string;
 }): string {
   const cleanPath = normalizeStaticPath(path);
   const note = isNotePath(cleanPath, settings);
@@ -289,6 +292,9 @@ export function buildNewStaticPageContent({
   const safeTitle = escapeStaticHtml(title);
   const safeDescription = escapeStaticHtml(description);
   const bodyCopy = description ? safeDescription : '从这里开始写下这个页面的内容。';
+  const customBody = bodyHtml?.trim();
+  const noteBody = customBody || `<p>${description ? safeDescription : '从这里开始写下这篇手记。'}</p>`;
+  const pageBody = customBody || `<p>${bodyCopy}</p>`;
 
   const main = note
     ? `<main id="main">
@@ -305,7 +311,7 @@ export function buildNewStaticPageContent({
         </header>
         <div class="article-layout">
           <div class="article-body">
-            <p>${description ? safeDescription : '从这里开始写下这篇手记。'}</p>
+            ${noteBody}
             <div class="article-end">
               <a class="article-back" href="${escapeStaticHtml(relativeSegments(templateDir, ['notes.html']))}">← 回到手记</a>
             </div>
@@ -324,7 +330,7 @@ export function buildNewStaticPageContent({
     </header>
     <section class="section">
       <div class="container">
-        <p>${bodyCopy}</p>
+        ${pageBody}
       </div>
     </section>
   </main>`;

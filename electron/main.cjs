@@ -15,6 +15,7 @@ const {
 const fs = require('fs');
 const fsp = require('fs/promises');
 const path = require('path');
+const { scanLocalPaths } = require('./localImport.cjs');
 
 const APP_SCHEME = 'app';
 const APP_HOST = 'bundle';
@@ -180,6 +181,7 @@ function buildMenu() {
       label: '文件',
       submenu: [
         { label: '新建文章', accelerator: 'CommandOrControl+N', click: () => sendMenu('new-post') },
+        { label: '从本地文件生成…', accelerator: 'CommandOrControl+Shift+O', click: () => sendMenu('import-local') },
         { label: '同步博客', accelerator: 'CommandOrControl+Shift+S', click: () => sendMenu('sync') },
         { type: 'separator' },
         { label: '设置', accelerator: 'CommandOrControl+,', click: () => sendMenu('settings') },
@@ -347,6 +349,36 @@ function setupIpc() {
     if (result.canceled || !result.filePath) return { ok: false, canceled: true };
     await fsp.writeFile(result.filePath, Buffer.from(payload.base64, 'base64'));
     return { ok: true, path: result.filePath };
+  });
+
+
+  ipcMain.handle('files:pick', async (_event, payload) => {
+    const mode = payload && payload.mode === 'folder' ? 'folder' : 'files';
+    const properties = mode === 'folder'
+      ? ['openDirectory']
+      : ['openFile', 'multiSelections'];
+    const result = await dialog.showOpenDialog(mainWindow, {
+      title: mode === 'folder' ? '选择本地文件夹' : '选择本地文件',
+      buttonLabel: mode === 'folder' ? '解析这个文件夹' : '导入所选文件',
+      properties,
+      filters: mode === 'folder'
+        ? undefined
+        : [
+            { name: '文档与文本', extensions: ['md', 'markdown', 'txt', 'html', 'htm', 'json', 'csv', 'yml', 'yaml', 'xml', 'docx'] },
+            { name: '图片素材', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif'] },
+            { name: '所有文件', extensions: ['*'] },
+          ],
+    });
+    if (result.canceled || !result.filePaths.length) {
+      return { canceled: true, files: [], skipped: [], skippedCount: 0, limitReached: false };
+    }
+    const scan = await scanLocalPaths(result.filePaths);
+    return { canceled: false, ...scan };
+  });
+
+  ipcMain.handle('files:read', async (_event, payload) => {
+    const paths = payload && Array.isArray(payload.paths) ? payload.paths : [];
+    return scanLocalPaths(paths);
   });
 
   ipcMain.handle('external:open', async (_event, url) => {

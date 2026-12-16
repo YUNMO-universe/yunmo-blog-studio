@@ -66,6 +66,7 @@ async function prepareAsar() {
   await fsp.mkdir(path.join(stageDir, 'assets'), { recursive: true });
   await fsp.cp(path.join(root, 'dist'), path.join(stageDir, 'dist'), { recursive: true });
   await fsp.copyFile(path.join(root, 'electron', 'main.cjs'), path.join(stageDir, 'electron', 'main.cjs'));
+  await fsp.copyFile(path.join(root, 'electron', 'localImport.cjs'), path.join(stageDir, 'electron', 'localImport.cjs'));
   await fsp.copyFile(path.join(root, 'electron', 'preload.cjs'), path.join(stageDir, 'electron', 'preload.cjs'));
   await fsp.copyFile(path.join(root, 'assets', 'icon.ico'), path.join(stageDir, 'assets', 'icon.ico'));
   await fsp.copyFile(path.join(root, 'assets', 'png', 'icon-256.png'), path.join(stageDir, 'assets', 'icon-256.png'));

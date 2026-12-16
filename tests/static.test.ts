@@ -167,3 +167,54 @@ describe('new static page locations', () => {
     expect(html).not.toContain('旧手记');
   });
 });
+
+describe('buildNewStaticPageContent with generated body', () => {
+  const basePage = page({
+    id: 'about',
+    path: 'about.html',
+    title: '关于',
+    description: '关于页面',
+    content: '<!doctype html><html><head><title>关于 — 云墨</title></head><body><header><nav>导航</nav></header><main id="old"><p>旧内容</p></main><footer>页脚</footer></body></html>',
+  });
+
+  it('keeps the existing header/footer and injects AI HTML into the page shell', () => {
+    const html = buildNewStaticPageContent({
+      pages: [basePage],
+      settings: DEFAULT_STATIC_SETTINGS,
+      path: 'journal/ai-note.html',
+      title: 'AI 整理的一页',
+      description: '页面摘要',
+      now: '2026-12-16T10:00',
+      bodyHtml: '<h2>小节</h2><p>生成正文</p>',
+    });
+    expect(html).toContain('<nav>导航</nav>');
+    expect(html).toContain('<footer>页脚</footer>');
+    expect(html).toContain('<h2>小节</h2><p>生成正文</p>');
+    expect(html).toContain('<title>AI 整理的一页 — 云墨</title>');
+    expect(html).toContain('<base href="../">');
+    expect(html).not.toContain('旧内容');
+  });
+
+  it('wraps generated body in the note article structure', () => {
+    const noteTemplate = page({
+      id: 'note',
+      path: 'notes/hello-yunmo.html',
+      title: '你好',
+      description: '手记',
+      content: '<!doctype html><html><head><title>你好 — 云墨</title></head><body><header>站点头</header><main><p>旧手记</p></main></body></html>',
+    });
+    const html = buildNewStaticPageContent({
+      pages: [noteTemplate],
+      settings: DEFAULT_STATIC_SETTINGS,
+      path: 'notes/generated.html',
+      title: '生成的手记',
+      description: '手记摘要',
+      now: '2026-12-16T10:00',
+      bodyHtml: '<p>手记正文</p>',
+    });
+    expect(html).toContain('article-body');
+    expect(html).toContain('<p>手记正文</p>');
+    expect(html).toContain('回到手记');
+    expect(html).toContain('<base href="./">');
+  });
+});

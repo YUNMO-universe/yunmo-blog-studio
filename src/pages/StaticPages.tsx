@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ExternalLink, FileSearch, KeyRound, Plus, RefreshCw, Search, X } from 'lucide-react';
+import { ExternalLink, FileSearch, HardDriveDownload, KeyRound, Plus, RefreshCw, Search, X } from 'lucide-react';
 import { useStaticStore } from '../store/staticStudio';
 import { useAddDialogStore } from '../store/addDialog';
+import { useImportDialogStore } from '../store/importDialog';
 import { useStaticSyncAction } from '../hooks/useStaticSyncAction';
 import { useToast } from '../components/Toast';
 import { PageHeader } from '../components/PageHeader';
@@ -38,6 +39,7 @@ export function StaticPages() {
   const syncing = useStaticStore((state) => state.syncing);
   const pullRemote = useStaticStore((state) => state.pullRemote);
   const openAdd = useAddDialogStore((state) => state.openAdd);
+  const openImport = useImportDialogStore((state) => state.openImport);
   const { run: sync } = useStaticSyncAction();
   const toast = useToast();
   const [query, setQuery] = useState('');
@@ -117,6 +119,9 @@ export function StaticPages() {
               disabled={syncing}
             >
               {syncing ? '读取中…' : '刷新页面'}
+            </Button>
+            <Button variant="secondary" icon={<HardDriveDownload size={16} />} onClick={() => openImport('site')}>
+              本地生成
             </Button>
             <Button variant="primary" icon={<Plus size={17} />} onClick={() => openAdd('site')}>
               添加文件

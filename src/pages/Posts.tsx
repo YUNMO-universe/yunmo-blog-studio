@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { FileSearch, Plus, RefreshCw, Search, X } from 'lucide-react';
+import { FileSearch, HardDriveDownload, Plus, RefreshCw, Search, X } from 'lucide-react';
 import { useStudioStore } from '../store/studio';
 import { useAddDialogStore } from '../store/addDialog';
+import { useImportDialogStore } from '../store/importDialog';
 import { useSyncAction } from '../hooks/useSyncAction';
 import { PageHeader } from '../components/PageHeader';
 import { Button } from '../components/Button';
@@ -25,6 +26,7 @@ export function Posts() {
   const posts = useStudioStore((state) => state.posts);
   const syncing = useStudioStore((state) => state.syncing);
   const openAdd = useAddDialogStore((state) => state.openAdd);
+  const openImport = useImportDialogStore((state) => state.openImport);
   const { run: sync } = useSyncAction();
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('updated');
@@ -110,6 +112,9 @@ export function Posts() {
               disabled={syncing}
             >
               {syncing ? '同步中…' : '刷新'}
+            </Button>
+            <Button variant="secondary" icon={<HardDriveDownload size={16} />} onClick={() => openImport('blog')}>
+              本地生成
             </Button>
             <Button variant="primary" icon={<Plus size={17} />} onClick={handleNew}>
               新建文章

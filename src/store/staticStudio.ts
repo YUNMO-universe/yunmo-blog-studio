@@ -84,7 +84,7 @@ interface StaticState {
   saveToken: (value: string) => Promise<ConnectionInfo>;
   forgetToken: () => Promise<ConnectionInfo>;
   saveSettings: (next: StaticSettings) => Promise<{ remoteReset: boolean }>;
-  createPage: (input: { path: string; title: string; description: string }) => Promise<StaticPage>;
+  createPage: (input: { path: string; title: string; description: string; bodyHtml?: string }) => Promise<StaticPage>;
   updatePage: (id: string, content: string) => StaticPage | null;
   deletePage: (id: string) => Promise<void>;
   restoreDeleted: (id: string) => Promise<void>;
@@ -686,7 +686,7 @@ export const useStaticStore = create<StaticState>((set, get) => ({
     return { remoteReset };
   },
 
-  createPage: async ({ path, title, description }) => {
+  createPage: async ({ path, title, description, bodyHtml }) => {
     const cleanTitle = title.trim();
     if (!cleanTitle) throw new Error('请填写页面标题。');
     const cleanPath = normalizeStaticPath(path);
@@ -700,6 +700,7 @@ export const useStaticStore = create<StaticState>((set, get) => ({
       title: cleanTitle,
       description: description.trim(),
       now,
+      bodyHtml,
     });
     const meta = parseHtmlPage(content, cleanPath);
     const page: StaticPage = {

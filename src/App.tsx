@@ -13,7 +13,9 @@ import { Settings } from './pages/Settings';
 import { NotFound } from './pages/NotFound';
 import { StaticWorkspace } from './pages/StaticWorkspace';
 import { AddContentDialog } from './components/AddContentDialog';
+import { LocalImportDialog } from './components/LocalImportDialog';
 import { useAddDialogStore } from './store/addDialog';
+import { useImportDialogStore } from './store/importDialog';
 import { applyThemeToDocument, onDesktopMenu } from './lib/native';
 import { useSyncAction } from './hooks/useSyncAction';
 import { installBackHandler, installSaveBridge } from './lib/back';
@@ -26,6 +28,7 @@ export default function App() {
       <ToastProvider>
         <WorkspaceGate />
         <AddContentDialog />
+        <LocalImportDialog />
       </ToastProvider>
     </HashRouter>
   );
@@ -104,6 +107,8 @@ function BlogRoutes() {
     return onDesktopMenu(async (type) => {
       if (type === 'new-post') {
         useAddDialogStore.getState().openAdd('blog');
+      } else if (type === 'import-local') {
+        useImportDialogStore.getState().openImport('blog');
       } else if (type === 'sync') {
         await sync();
       } else if (type === 'settings' || type === 'about') {

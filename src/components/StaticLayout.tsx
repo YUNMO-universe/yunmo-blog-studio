@@ -4,6 +4,7 @@ import {
   BookOpen,
   ExternalLink,
   FileCode2,
+  HardDriveDownload,
   Plus,
   RefreshCw,
   Settings,
@@ -24,6 +25,7 @@ import type { StaticSettings } from '../types';
 import { APP_VERSION } from '../lib/version';
 import { BLOG_HOME, SITE_PAGES, SITE_SETTINGS, SITE_SYNC } from '../lib/workspaces';
 import { useAddDialogStore } from '../store/addDialog';
+import { useImportDialogStore } from '../store/importDialog';
 
 export function StaticShell() {
   const location = useLocation();
@@ -83,6 +85,7 @@ function StaticSidebar() {
   const counts = useCounts();
   const navigate = useNavigate();
   const openAdd = useAddDialogStore((state) => state.openAdd);
+  const openImport = useImportDialogStore((state) => state.openImport);
   const { run: sync, syncing } = useStaticSyncAction();
 
   const switchWorkspace = async (target: 'blog' | 'site') => {
@@ -106,10 +109,16 @@ function StaticSidebar() {
           <span>{settings.siteTitle}</span>
           <ExternalLink size={12} aria-hidden="true" />
         </button>
-        <button type="button" className="sidebar-new" onClick={() => openAdd('site')}>
-          <Plus size={17} />
-          添加文件
-        </button>
+        <div className="sidebar-create">
+          <button type="button" className="sidebar-new" onClick={() => openAdd('site')}>
+            <Plus size={17} />
+            添加文件
+          </button>
+          <button type="button" className="sidebar-import" onClick={() => openImport('site')}>
+            <HardDriveDownload size={15} />
+            本地文件生成
+          </button>
+        </div>
       </div>
 
       <nav className="sidebar__nav" aria-label="个人站导航">
@@ -199,6 +208,13 @@ function StaticMobileTopbar() {
           onClick={() => useAddDialogStore.getState().openAdd('site')}
         >
           <Plus size={18} />
+        </IconButton>
+        <IconButton
+          label="从本地文件生成"
+          variant="soft"
+          onClick={() => useImportDialogStore.getState().openImport('site')}
+        >
+          <HardDriveDownload size={18} />
         </IconButton>
         <IconButton label="切换到博客" variant="soft" onClick={() => void switchWorkspace()} disabled={syncing || switching}>
           <BookOpen size={18} />

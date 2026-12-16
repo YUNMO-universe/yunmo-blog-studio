@@ -22,21 +22,21 @@
 
 ## 下载安装
 
-最新版本：**[v1.3.0 · 网页预览 + 选择位置添加文件](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.3.0)**
+最新版本：**[v1.4.0 · 本地文件 / 文件夹 AI 生成](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.4.0)**
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| Windows 10+ x64 | [YunmoBlogStudio-Setup-1.3.0-win-x64.exe](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.3.0/YunmoBlogStudio-Setup-1.3.0-win-x64.exe) | NSIS 安装程序，约 152 MB |
-| Windows 10+ x64 | [YunmoBlogStudio-1.3.0-win-x64-portable.zip](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.3.0/YunmoBlogStudio-1.3.0-win-x64-portable.zip) | 免安装版，解压后运行 `YunmoBlogStudio.exe` |
-| Android 10+ | [YunmoBlogStudio-1.3.0-android.apk](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.3.0/YunmoBlogStudio-1.3.0-android.apk) | 已签名的 release APK，约 0.62 MB |
+| Windows 10+ x64 | [YunmoBlogStudio-Setup-1.4.0-win-x64.exe](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.4.0/YunmoBlogStudio-Setup-1.4.0-win-x64.exe) | NSIS 安装程序，约 152 MB |
+| Windows 10+ x64 | [YunmoBlogStudio-1.4.0-win-x64-portable.zip](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.4.0/YunmoBlogStudio-1.4.0-win-x64-portable.zip) | 免安装版，解压后运行 `YunmoBlogStudio.exe` |
+| Android 10+ | [YunmoBlogStudio-1.3.0-android.apk](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.3.0/YunmoBlogStudio-1.3.0-android.apk) | v1.3.0 已签名 release APK，约 0.62 MB（本次未重建） |
 
-每个文件名对应的 SHA-256 在 [v1.3.0 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.3.0) 的 `SHA256SUMS-v1.3.0.txt` 中。验证方式：
+每个文件名对应的 SHA-256 在 [v1.4.0 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.4.0) 的 `SHA256SUMS-windows-1.4.0.txt` 中（Android 校验和见 v1.3.0）。验证方式：
 
 ```bash
-sha256sum -c SHA256SUMS-v1.3.0.txt
+sha256sum -c SHA256SUMS-windows-1.4.0.txt
 ```
 
-> **v1.3.0 更新**：编辑器新增网页预览，可看到本地内容套用两个站点线上主题后的网页效果；统一「添加文件」对话框可以选择目标站点与位置（博客草稿/已发布、个人站页面/手记/自定义目录）。详见 [v1.3.0 发布说明](docs/RELEASE_NOTES_v1.3.0.md)。
+> **v1.4.0 更新**：桌面端支持选择或拖入本地文件与整个文件夹，自动解析 Markdown、TXT、HTML、JSON、CSV、代码文本、DOCX 与图片素材，由 AI 生成博客文章或个人站手记/页面；结果先进入可编辑审阅，再保存到本机。详见 [v1.4.0 发布说明](docs/RELEASE_NOTES_v1.4.0.md)。
 >
 > **Windows 提示**：当前没有购买商业代码签名证书，Windows SmartScreen 可能会提示「未知发布者」。请核对 SHA-256，或使用免安装版。源码、构建脚本和产物生成过程全部公开。
 >
@@ -47,6 +47,7 @@ sha256sum -c SHA256SUMS-v1.3.0.txt
 云墨博客工作台现在管理两个现有站点：云墨宇宙博客（Hexo）与云墨个人站（手写 HTML）。你的博客仍然由 Hexo 和 GitHub Actions 构建，个人站仍然由 GitHub Pages 从 HTML 发布；管理台只负责让内容修改、检查和同步变得可控。
 
 - **双站点工作区**：左侧切换「博客」与「个人站」，两个站点各有独立的本地页面库、同步记录和连接设置，共用本机 GitHub 令牌。
+- **本地文件 / 文件夹 AI 生成**：桌面端选择或拖入本机文件与整个文件夹，自动读取 Markdown、TXT、HTML、JSON、CSV、代码文本、DOCX 与图片素材，由 AI 解析后生成博客文章或个人站手记/页面；结果先进入可编辑审阅，再保存到本机。
 - **AI 辅助编辑**：在 Markdown / HTML 编辑器里选中片段或整篇内容，调用 OpenAI Chat Completions 兼容服务进行润色、精简、扩写、校对或自定义优化；结果先对比审阅，再手动应用。
 - **网页预览**：博客文章与个人站页面可在应用内以线上站点的主题样式预览；支持桌面 / 手机宽度，预览会移除并停用页面脚本。
 - **选择位置添加文件**：一个「添加文件」对话框可切换博客或个人站，并选择草稿 / 已发布、站点页面 / 手记 / 自定义目录；新页面会复用站点现有页头与页脚。
@@ -96,6 +97,21 @@ sha256sum -c SHA256SUMS-v1.3.0.txt
 4. 选择润色、精简、扩写、校对或自定义要求，AI 会返回一个可编辑的建议。点击 **应用到正文** 之前，正文不会被修改，也不会自动推送。
 
 AI 请求由应用直接发往你配置的服务地址，不经过云墨自建后端；API Key 和草稿内容只在你主动点击「开始优化」时发送。DeepSeek 已验证可直接从应用内请求，自定义服务需要允许浏览器跨域请求并支持 Chat Completions 接口。AI 可能出错，应用前请检查事实、代码与 HTML 结构。
+
+### 本地文件 / 文件夹 AI 生成
+
+1. 在侧栏、页面头部或概览点击 **本地文件生成**（桌面菜单 **文件 → 从本地文件生成…**，快捷键 `Ctrl/⌘ + Shift + O`），也可以从「添加文件」对话框直接进入。
+2. 拖入文件或文件夹，或点击 **选择文件 / 选择文件夹**。桌面端通过系统原生选择框读取本地路径与子目录；应用会自动跳过隐藏文件、密钥/证书、`node_modules`、`.git` 等目录，并移除非 UTF-8 二进制、空文件与不支持的格式。
+3. 在文件列表里勾选要交给 AI 的素材，点击 **下一步：设置生成**，选择生成到博客草稿/已发布或个人站手记/页面/自定义目录，并设置写作风格、篇幅与补充要求。
+4. 点击 **AI 解析并生成**，人工智能会基于素材生成标题、摘要、标签/分类与正文（博客为 Markdown，个人站为可嵌入站点的 HTML 片段）。结果先展示在 **审阅保存** 步骤，你可以修改标题、摘要、标签/分类和正文，博客还支持 Markdown 预览。
+5. 点击保存后，内容只写入本机 IndexedDB，并打开对应编辑器；个人站新页面会复用现有页头、页脚与样式，正文经过安全清洗。确认无误后再由你手动同步到 GitHub。
+
+支持范围与限制：
+
+- 文档：`.md` / `.markdown` / `.mdx`、`.txt`、`.html` / `.htm`、`.json`、`.csv` / `.tsv`、`.yml` / `.yaml`、`.xml`、常见代码与配置文件、Word `.docx`（桌面端本机解析）。
+- 图片：PNG / JPG / WebP / GIF 可读取缩略图，但只把文件名提供给 AI 参考，不会解析图片像素内容；PDF 与旧版 `.doc` 暂不支持，可先另存为 TXT / Markdown / DOCX。
+- 隐私：本地文件只在当前设备读取；只有你点击 **AI 解析并生成** 后，已勾选文件的文本内容才会发送给你在 **设置 → AI 辅助** 中配置的 AI 服务，原文件不会上传。单次最多读取 120 个文件、约 80 万字符，超出部分会截断并提示。
+- 浏览器预览版可用文件选择、拖拽和文件夹上传完成同样流程，但 DOCX 解析仅在桌面端可用。
 
 ### 网页预览
 

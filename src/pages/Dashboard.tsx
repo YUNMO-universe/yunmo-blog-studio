@@ -7,6 +7,7 @@ import {
   CloudUpload,
   FilePenLine,
   FileText,
+  HardDriveDownload,
   Plus,
   RefreshCw,
   Sparkles,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useStudioStore } from '../store/studio';
 import { useAddDialogStore } from '../store/addDialog';
+import { useImportDialogStore } from '../store/importDialog';
 import { useSyncAction } from '../hooks/useSyncAction';
 import { Button } from '../components/Button';
 import { PostListRow } from '../components/PostListRow';
@@ -60,6 +62,7 @@ export function Dashboard() {
   const syncing = useStudioStore((state) => state.syncing);
   const syncKind = useStudioStore((state) => state.syncKind);
   const openAdd = useAddDialogStore((state) => state.openAdd);
+  const openImport = useImportDialogStore((state) => state.openImport);
   const { run: sync } = useSyncAction();
 
   const visible = useMemo(() => posts.filter((post) => !post.deleted), [posts]);
@@ -121,6 +124,14 @@ export function Dashboard() {
           <div className="hero__actions">
             <Button variant="primary" size="lg" icon={<Plus size={18} />} onClick={handleNew}>
               写一篇新文章
+            </Button>
+            <Button
+              variant="on-dark"
+              size="lg"
+              icon={<HardDriveDownload size={17} />}
+              onClick={() => openImport('blog')}
+            >
+              从本地文件生成
             </Button>
             <Button
               variant="on-dark"

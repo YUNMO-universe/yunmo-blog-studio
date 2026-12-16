@@ -1,5 +1,18 @@
 /// <reference types="vite/client" />
 
+interface LocalSourceFile {
+  id: string;
+  name: string;
+  relativePath: string;
+  ext: string;
+  kind: 'text' | 'document' | 'image';
+  size: number;
+  modifiedAt?: number;
+  content?: string;
+  truncated?: boolean;
+  dataUrl?: string;
+}
+
 interface AndroidNativeBridge {
   getPlatform(): string;
   getVersionName(): string;
@@ -16,7 +29,7 @@ interface AndroidNativeBridge {
 }
 
 interface DesktopMenuEvent {
-  type: 'new-post' | 'sync' | 'settings' | 'about';
+  type: 'new-post' | 'import-local' | 'sync' | 'settings' | 'about';
 }
 
 interface DesktopBridge {
@@ -29,6 +42,20 @@ interface DesktopBridge {
   writeAiKey(value: string): Promise<void>;
   deleteAiKey(): Promise<void>;
   saveFile(name: string, mime: string, base64: string): Promise<{ ok: boolean; path?: string; canceled?: boolean; message?: string }>;
+  pickLocalFiles(mode: 'files' | 'folder'): Promise<{
+    canceled: boolean;
+    files: LocalSourceFile[];
+    skipped: { name: string; reason: string }[];
+    skippedCount?: number;
+    limitReached?: boolean;
+  }>;
+  readLocalPaths(paths: string[]): Promise<{
+    files: LocalSourceFile[];
+    skipped: { name: string; reason: string }[];
+    skippedCount?: number;
+    limitReached?: boolean;
+  }>;
+  getPathForFile(file: File): string;
   openExternal(url: string): Promise<void>;
   setSystemBars(dark: boolean): Promise<void>;
   onMenu(callback: (event: DesktopMenuEvent) => void): void;

@@ -34,6 +34,7 @@ import { nowInput, toDateInput } from '../lib/dates';
 import { fallbackSlug, slugify, slugFromFilename } from '../lib/slug';
 import { countConflicts, countPending, pendingInfo, planPush, type PlanConflict, type TreeMutation } from '../lib/sync';
 import { mapLimit } from '../lib/async';
+import { uniqueStrings } from '../lib/text';
 import { secureStore } from '../lib/secureStore';
 import { APP_ID, APP_NAME, APP_VERSION } from '../lib/version';
 import {
@@ -111,7 +112,15 @@ interface StudioState {
   saveToken: (value: string) => Promise<ConnectionInfo>;
   forgetToken: () => Promise<ConnectionInfo>;
   saveSettings: (next: BlogSettings) => Promise<{ remoteReset: boolean }>;
-  createPost: (options?: { title?: string; status?: PostStatus }) => Promise<Post>;
+  createPost: (options?: {
+    title?: string;
+    status?: PostStatus;
+    description?: string;
+    content?: string;
+    tags?: string[];
+    categories?: string[];
+    slug?: string;
+  }) => Promise<Post>;
   updatePost: (id: string, patch: PostPatch) => Post | null;
   deletePost: (id: string) => Promise<void>;
   restoreDeleted: (id: string) => Promise<void>;
@@ -800,14 +809,24 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     const status: PostStatus = options.status === 'published' ? 'published' : 'draft';
     const requestedTitle = options.title?.trim() ?? '';
     const title = requestedTitle || (status === 'published' ? '未命名文章' : '未命名草稿');
-    let slug = (requestedTitle ? slugify(requestedTitle) : '') || fallbackSlug(nowInput());
+    const requestedSlug = options.slug ? slugify(options.slug) : '';
+    let slug = requestedSlug || (requestedTitle ? slugify(requestedTitle) : '') || fallbackSlug(nowInput());
     const existing = new Set(get().posts.map((post) => post.slug));
     if (existing.has(slug)) {
       let suffix = 2;
       while (existing.has(`${slug}-${suffix}`)) suffix += 1;
       slug = `${slug}-${suffix}`;
     }
-    const post = { ...createEmptyDraft({ slug }), title, status, slugManual: false };
+    const post = {
+      ...createEmptyDraft({ slug }),
+      title,
+      status,
+      description: options.description?.trim() ?? '',
+      content: options.content ?? '',
+      tags: options.tags?.length ? uniqueStrings(options.tags) : [],
+      categories: options.categories?.length ? uniqueStrings(options.categories) : [],
+      slugManual: Boolean(requestedSlug),
+    };
     set({ posts: [post, ...get().posts] });
     try {
       await persistPost(post);

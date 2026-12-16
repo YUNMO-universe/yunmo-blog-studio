@@ -4,6 +4,7 @@ import {
   BookOpen,
   ExternalLink,
   FileText,
+  HardDriveDownload,
   LayoutDashboard,
   Plus,
   RefreshCw,
@@ -25,6 +26,7 @@ import { IconButton } from './Button';
 import { WorkspaceTabs } from './WorkspaceTabs';
 import { SITE_HOME } from '../lib/workspaces';
 import { useAddDialogStore } from '../store/addDialog';
+import { useImportDialogStore } from '../store/importDialog';
 
 export function AppShell() {
   const location = useLocation();
@@ -77,11 +79,18 @@ function useCounts() {
 
 function NewPostButton() {
   const openAdd = useAddDialogStore((state) => state.openAdd);
+  const openImport = useImportDialogStore((state) => state.openImport);
   return (
-    <button type="button" className="sidebar-new" onClick={() => openAdd('blog')}>
-      <Plus size={17} />
-      添加文件
-    </button>
+    <div className="sidebar-create">
+      <button type="button" className="sidebar-new" onClick={() => openAdd('blog')}>
+        <Plus size={17} />
+        添加文件
+      </button>
+      <button type="button" className="sidebar-import" onClick={() => openImport('blog')}>
+        <HardDriveDownload size={15} />
+        本地文件生成
+      </button>
+    </div>
   );
 }
 
@@ -235,6 +244,13 @@ function MobileTopbar() {
           onClick={() => useAddDialogStore.getState().openAdd('blog')}
         >
           <Plus size={18} />
+        </IconButton>
+        <IconButton
+          label="从本地文件生成"
+          variant="soft"
+          onClick={() => useImportDialogStore.getState().openImport('blog')}
+        >
+          <HardDriveDownload size={18} />
         </IconButton>
         <IconButton
           label="切换到个人站"

@@ -97,7 +97,7 @@ export function AiSettingsPanel() {
         setKeySaved(true);
         setKeyInput('');
       }
-      if (notify) toast.success('AI 设置已保存', '现在可以在博客和个人站编辑器中调用 AI 优化。');
+      if (notify) toast.success('AI 设置已保存', '现在可以在编辑器中调用 AI 优化，也可以从本地文件或文件夹生成内容。');
       return true;
     } catch (error) {
       toast.error('无法保存 AI 设置', error instanceof Error ? error.message : '请稍后重试。');
@@ -149,7 +149,7 @@ export function AiSettingsPanel() {
         <div>
           <div className="eyebrow">AI ASSISTANT</div>
           <h2>AI 辅助</h2>
-          <p>在编辑器中审阅草稿后，可让 AI 润色、精简、校对或按你的要求优化。AI 结果不会自动覆盖正文，必须点击应用。</p>
+          <p>在编辑器中审阅草稿后，可让 AI 润色、精简、校对或按你的要求优化；也可以在「本地文件生成」中上传文件或文件夹，让 AI 解析并生成初稿。AI 结果不会自动覆盖正文，必须审阅后保存或应用。</p>
         </div>
       </div>
 

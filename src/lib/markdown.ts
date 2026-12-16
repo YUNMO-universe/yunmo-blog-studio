@@ -109,3 +109,16 @@ export function renderMarkdownWithDocument(source: string, settings: BlogSetting
   while (container.firstChild) fragment.appendChild(container.firstChild);
   return fragment;
 }
+
+/** Sanitize an HTML fragment generated or edited by AI before embedding it in a site page. */
+export function sanitizeGeneratedHtml(html: string): string {
+  const raw = html
+    .replace(/<(script|style|iframe|object|embed|form)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .trim();
+  return DOMPurify.sanitize(raw, {
+    ADD_ATTR: ['target', 'rel', 'loading'],
+    FORBID_TAGS: ['style', 'form', 'input', 'button', 'textarea', 'select', 'option', 'iframe', 'object', 'embed', 'link', 'meta', 'base', 'script'],
+    FORBID_ATTR: ['style', 'srcdoc', 'srcset'],
+    ALLOW_DATA_ATTR: false,
+  });
+}

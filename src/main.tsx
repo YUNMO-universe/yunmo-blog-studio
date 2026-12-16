@@ -10,5 +10,6 @@ import './styles/static.css';
 import './styles/ai.css';
 import './styles/preview.css';
 import './styles/add-content.css';
+import './styles/import.css';
 
 createRoot(document.getElementById('root')!).render(<App />);
