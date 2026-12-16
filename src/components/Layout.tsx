@@ -21,10 +21,10 @@ import { cn } from '../lib/cn';
 import { APP_VERSION } from '../lib/version';
 import { Brand, LogoMark } from './Brand';
 import { useSyncAction } from '../hooks/useSyncAction';
-import { useToast } from './Toast';
 import { IconButton } from './Button';
 import { WorkspaceTabs } from './WorkspaceTabs';
 import { SITE_HOME } from '../lib/workspaces';
+import { useAddDialogStore } from '../store/addDialog';
 
 export function AppShell() {
   const location = useLocation();
@@ -75,26 +75,12 @@ function useCounts() {
   }, [posts]);
 }
 
-function NewPostButton({ onCreated }: { onCreated?: () => void }) {
-  const navigate = useNavigate();
-  const createPost = useStudioStore((state) => state.createPost);
-  const toast = useToast();
+function NewPostButton() {
+  const openAdd = useAddDialogStore((state) => state.openAdd);
   return (
-    <button
-      type="button"
-      className="sidebar-new"
-      onClick={async () => {
-        try {
-          const post = await createPost();
-          onCreated?.();
-          navigate(`/posts/${post.id}`);
-        } catch (error) {
-          toast.error('无法新建文章', error instanceof Error ? error.message : undefined);
-        }
-      }}
-    >
+    <button type="button" className="sidebar-new" onClick={() => openAdd('blog')}>
       <Plus size={17} />
-      写一篇新文章
+      添加文件
     </button>
   );
 }
@@ -243,6 +229,13 @@ function MobileTopbar() {
         </span>
       </button>
       <div className="mobile-topbar__actions">
+        <IconButton
+          label="添加文件"
+          variant="soft"
+          onClick={() => useAddDialogStore.getState().openAdd('blog')}
+        >
+          <Plus size={18} />
+        </IconButton>
         <IconButton
           label="切换到个人站"
           variant="soft"

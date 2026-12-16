@@ -1,0 +1,73 @@
+/* ------------------------------ add file dialog ----------------------------- */
+.add-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.add-content__form {
+  margin-top: 0;
+}
+
+.add-content__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-content__locations {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-content__loading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 13px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.add-content__loading > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.add-content__loading strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.add-content__loading p {
+  margin-top: 4px;
+}
+
+.add-content__note {
+  margin-top: 0;
+}
+
+.add-content__error {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 520px) {
+  .add-content__locations .segmented {
+    display: flex;
+    width: 100%;
+  }
+
+  .add-content__locations .segmented button {
+    flex: 1;
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+}

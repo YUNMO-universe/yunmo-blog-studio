@@ -7,6 +7,7 @@ import {
   Code2,
   Columns2,
   Eye,
+  Globe2,
   Heading2,
   ImagePlus,
   Italic,
@@ -32,6 +33,7 @@ import { ConflictCard } from '../components/ConflictCard';
 import { MarkdownPreview } from '../components/MarkdownPreview';
 import { ImageDialog } from '../components/ImageDialog';
 import { AiAssistDialog } from '../components/AiAssistDialog';
+import { SitePreviewDialog } from '../components/SitePreviewDialog';
 import { Modal, ConfirmDialog } from '../components/Modal';
 import { TagInput } from '../components/TagInput';
 import { FormField } from '../components/Form';
@@ -41,7 +43,8 @@ import { cn } from '../lib/cn';
 import { countWords, readingMinutes, uniqueStrings } from '../lib/text';
 import { relativeTime, formatDateTime } from '../lib/dates';
 import { slugify, validateSlug } from '../lib/slug';
-import { postTargetPath } from '../lib/paths';
+import { postTargetPath, siteHomeUrl } from '../lib/paths';
+import { buildBlogPreviewDocument, currentPreviewTheme } from '../lib/sitePreview';
 
 type EditorMode = 'edit' | 'preview' | 'split';
 
@@ -95,6 +98,7 @@ export function Editor() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [aiSelection, setAiSelection] = useState<{ start: number; end: number } | null>(null);
+  const [sitePreviewOpen, setSitePreviewOpen] = useState(false);
   const titleRef = useRef<HTMLTextAreaElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const pendingSelection = useRef<[number, number] | null>(null);
@@ -114,6 +118,7 @@ export function Editor() {
     setImageOpen(false);
     setAiOpen(false);
     setAiSelection(null);
+    setSitePreviewOpen(false);
   }, [id]);
 
   useEffect(() => {
@@ -335,10 +340,20 @@ export function Editor() {
             </span>
             <Button
               variant="ghost"
+              icon={<Globe2 size={16} />}
+              onClick={() => setSitePreviewOpen(true)}
+              className="editor-site-preview"
+              aria-label="预览网页"
+            >
+              预览网页
+            </Button>
+            <Button
+              variant="ghost"
               icon={<Sparkles size={16} />}
               onClick={openAi}
               disabled={post.deleted || !post.content.trim()}
               className="editor-ai-toggle"
+              aria-label="AI 优化"
             >
               AI 优化
             </Button>
@@ -347,6 +362,7 @@ export function Editor() {
               icon={<SlidersHorizontal size={16} />}
               onClick={() => setSettingsOpen(true)}
               className="editor-settings-toggle"
+              aria-label="文章设置"
             >
               文章设置
             </Button>
@@ -529,6 +545,19 @@ export function Editor() {
         onClose={() => setImageOpen(false)}
         postSlug={post.slug}
         onInsert={handleImageInsert}
+      />
+
+      <SitePreviewDialog
+        open={sitePreviewOpen}
+        onClose={() => setSitePreviewOpen(false)}
+        title={post.title}
+        siteName={settings.siteTitle}
+        documentHtml={
+          sitePreviewOpen
+            ? buildBlogPreviewDocument({ post, settings, theme: currentPreviewTheme() })
+            : ''
+        }
+        liveUrl={siteHomeUrl(settings)}
       />
 
       <AiAssistDialog

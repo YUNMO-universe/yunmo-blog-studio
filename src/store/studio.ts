@@ -4,6 +4,7 @@ import type {
   ConnectionInfo,
   Post,
   PostConflict,
+  PostStatus,
   PullSummary,
   PushAction,
   PushSummary,
@@ -110,7 +111,7 @@ interface StudioState {
   saveToken: (value: string) => Promise<ConnectionInfo>;
   forgetToken: () => Promise<ConnectionInfo>;
   saveSettings: (next: BlogSettings) => Promise<{ remoteReset: boolean }>;
-  createPost: () => Promise<Post>;
+  createPost: (options?: { title?: string; status?: PostStatus }) => Promise<Post>;
   updatePost: (id: string, patch: PostPatch) => Post | null;
   deletePost: (id: string) => Promise<void>;
   restoreDeleted: (id: string) => Promise<void>;
@@ -126,6 +127,7 @@ interface StudioState {
 
 let pendingPostIds = new Set<string>();
 let postSaveTimer: ReturnType<typeof setTimeout> | null = null;
+let initPromise: Promise<void> | null = null;
 
 function setStorageError(error: unknown): void {
   const message = error instanceof Error ? error.message : String(error);
@@ -665,6 +667,8 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   connection: { ...EMPTY_CONNECTION },
 
   init: async () => {
+    if (initPromise) return initPromise;
+    initPromise = (async () => {
     try {
       const loaded = await loadState();
       let token: string | null = null;
@@ -709,6 +713,10 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     } catch (error) {
       set({ ready: false, bootError: `无法读取本地数据：${(error as Error).message}` });
     }
+  })().finally(() => {
+    initPromise = null;
+  });
+    return initPromise;
   },
 
   checkConnection: checkConnectionInternal,
@@ -788,15 +796,18 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     return { remoteReset };
   },
 
-  createPost: async () => {
-    let slug = fallbackSlug(nowInput());
+  createPost: async (options = {}) => {
+    const status: PostStatus = options.status === 'published' ? 'published' : 'draft';
+    const requestedTitle = options.title?.trim() ?? '';
+    const title = requestedTitle || (status === 'published' ? '未命名文章' : '未命名草稿');
+    let slug = (requestedTitle ? slugify(requestedTitle) : '') || fallbackSlug(nowInput());
     const existing = new Set(get().posts.map((post) => post.slug));
     if (existing.has(slug)) {
       let suffix = 2;
       while (existing.has(`${slug}-${suffix}`)) suffix += 1;
       slug = `${slug}-${suffix}`;
     }
-    const post = createEmptyDraft({ slug });
+    const post = { ...createEmptyDraft({ slug }), title, status, slugManual: false };
     set({ posts: [post, ...get().posts] });
     try {
       await persistPost(post);

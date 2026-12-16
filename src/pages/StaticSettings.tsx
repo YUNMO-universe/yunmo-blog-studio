@@ -543,7 +543,7 @@ export function StaticSettings() {
           <div className="data-row data-row--about">
             <div>
               <strong>关于个人站工作区</strong>
-              <p>直接编辑 yunmo-site 的 HTML 页面与手记，可用 AI 优化文案；每次同步把本地修改合并为一个原子 Git 提交。</p>
+              <p>直接编辑 yunmo-site 的 HTML 页面与手记，可预览网页、用 AI 优化文案，并在指定目录创建新页面；每次同步把本地修改合并为一个原子 Git 提交。</p>
               <div className="about-meta">
                 <span><Info size={13} /> 版本 {APP_VERSION}</span>
                 <span><ShieldCheck size={13} /> MIT License</span>

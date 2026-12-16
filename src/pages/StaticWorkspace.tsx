@@ -11,6 +11,7 @@ import { applyThemeToDocument, onDesktopMenu } from '../lib/native';
 import { installBackHandler, installSaveBridge } from '../lib/back';
 import { useStaticSyncAction } from '../hooks/useStaticSyncAction';
 import { SITE_HOME, SITE_PAGES, SITE_SETTINGS, SITE_SYNC } from '../lib/workspaces';
+import { useAddDialogStore } from '../store/addDialog';
 
 export function StaticWorkspace() {
   const ready = useStaticStore((state) => state.ready);
@@ -71,7 +72,7 @@ function StaticRoutes() {
   useEffect(() => {
     return onDesktopMenu(async (type) => {
       if (type === 'new-post') {
-        navigate(SITE_PAGES);
+        useAddDialogStore.getState().openAdd('site');
       } else if (type === 'sync') {
         await sync();
       } else if (type === 'settings' || type === 'about') {

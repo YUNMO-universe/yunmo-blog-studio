@@ -22,9 +22,12 @@ const initialPostCount = await page.locator('.post-row').count();
 assert.ok(initialPostCount > 0);
 console.log(`1. remote blog loaded (${initialPostCount} posts)`);
 
-await page.getByRole('button', { name: '写一篇新文章' }).first().click();
-await page.waitForSelector('textarea[aria-label="文章标题"]');
 const title = '用一座工作台，打理自己的博客';
+await page.getByRole('button', { name: '写一篇新文章' }).first().click();
+await page.waitForSelector('#add-title');
+await page.locator('#add-title').fill(title);
+await page.locator('.add-content-modal .modal__footer .btn--primary').click();
+await page.waitForSelector('textarea[aria-label="文章标题"]');
 await page.locator('textarea[aria-label="文章标题"]').fill(title);
 await page.waitForTimeout(100);
 const slugInput = page.locator('#editor-slug');

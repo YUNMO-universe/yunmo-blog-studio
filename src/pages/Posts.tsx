@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { FileSearch, Plus, RefreshCw, Search, X } from 'lucide-react';
 import { useStudioStore } from '../store/studio';
-import { useToast } from '../components/Toast';
+import { useAddDialogStore } from '../store/addDialog';
 import { useSyncAction } from '../hooks/useSyncAction';
 import { PageHeader } from '../components/PageHeader';
 import { Button } from '../components/Button';
@@ -21,12 +21,10 @@ const STATUS_LABELS: Record<StatusFilter, string> = {
 };
 
 export function Posts() {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const posts = useStudioStore((state) => state.posts);
   const syncing = useStudioStore((state) => state.syncing);
-  const createPost = useStudioStore((state) => state.createPost);
-  const toast = useToast();
+  const openAdd = useAddDialogStore((state) => state.openAdd);
   const { run: sync } = useSyncAction();
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('updated');
@@ -92,14 +90,7 @@ export function Posts() {
     setSearchParams(params, { replace: true });
   };
 
-  const handleNew = async () => {
-    try {
-      const post = await createPost();
-      navigate(`/posts/${post.id}`);
-    } catch (error) {
-      toast.error('无法新建文章', error instanceof Error ? error.message : undefined);
-    }
-  };
+  const handleNew = () => openAdd('blog');
 
   const hasFilter = Boolean(query.trim() || tag || category);
   const contextLabel = tag ? `标签「${tag}」` : category ? `分类「${category}」` : '';

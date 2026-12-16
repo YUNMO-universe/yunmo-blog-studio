@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useStudioStore } from './store/studio';
-import { ToastProvider, useToast } from './components/Toast';
+import { ToastProvider } from './components/Toast';
 import { AppShell } from './components/Layout';
 import { BootScreen } from './components/BootScreen';
 import { Dashboard } from './pages/Dashboard';
@@ -12,6 +12,8 @@ import { SyncCenter } from './pages/SyncCenter';
 import { Settings } from './pages/Settings';
 import { NotFound } from './pages/NotFound';
 import { StaticWorkspace } from './pages/StaticWorkspace';
+import { AddContentDialog } from './components/AddContentDialog';
+import { useAddDialogStore } from './store/addDialog';
 import { applyThemeToDocument, onDesktopMenu } from './lib/native';
 import { useSyncAction } from './hooks/useSyncAction';
 import { installBackHandler, installSaveBridge } from './lib/back';
@@ -23,6 +25,7 @@ export default function App() {
       <ScrollToTop />
       <ToastProvider>
         <WorkspaceGate />
+        <AddContentDialog />
       </ToastProvider>
     </HashRouter>
   );
@@ -95,25 +98,19 @@ function BlogWorkspace() {
 
 function BlogRoutes() {
   const navigate = useNavigate();
-  const toast = useToast();
   const { run: sync } = useSyncAction();
 
   useEffect(() => {
     return onDesktopMenu(async (type) => {
       if (type === 'new-post') {
-        try {
-          const post = await useStudioStore.getState().createPost();
-          navigate(`/posts/${post.id}`);
-        } catch (error) {
-          toast.error('无法新建文章', error instanceof Error ? error.message : undefined);
-        }
+        useAddDialogStore.getState().openAdd('blog');
       } else if (type === 'sync') {
         await sync();
       } else if (type === 'settings' || type === 'about') {
         navigate('/settings');
       }
     });
-  }, [navigate, sync, toast]);
+  }, [navigate, sync]);
 
   return (
     <Routes>

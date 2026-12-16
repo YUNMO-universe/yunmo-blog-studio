@@ -8,5 +8,7 @@ import './styles/editor.css';
 import './styles/markdown.css';
 import './styles/static.css';
 import './styles/ai.css';
+import './styles/preview.css';
+import './styles/add-content.css';
 
 createRoot(document.getElementById('root')!).render(<App />);

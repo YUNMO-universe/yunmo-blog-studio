@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ExternalLink, FileSearch, KeyRound, RefreshCw, Search, X } from 'lucide-react';
+import { ExternalLink, FileSearch, KeyRound, Plus, RefreshCw, Search, X } from 'lucide-react';
 import { useStaticStore } from '../store/staticStudio';
+import { useAddDialogStore } from '../store/addDialog';
 import { useStaticSyncAction } from '../hooks/useStaticSyncAction';
 import { useToast } from '../components/Toast';
 import { PageHeader } from '../components/PageHeader';
@@ -36,6 +37,7 @@ export function StaticPages() {
   const token = useStaticStore((state) => state.token);
   const syncing = useStaticStore((state) => state.syncing);
   const pullRemote = useStaticStore((state) => state.pullRemote);
+  const openAdd = useAddDialogStore((state) => state.openAdd);
   const { run: sync } = useStaticSyncAction();
   const toast = useToast();
   const [query, setQuery] = useState('');
@@ -116,8 +118,11 @@ export function StaticPages() {
             >
               {syncing ? '读取中…' : '刷新页面'}
             </Button>
+            <Button variant="primary" icon={<Plus size={17} />} onClick={() => openAdd('site')}>
+              添加文件
+            </Button>
             <Button
-              variant="primary"
+              variant="secondary"
               icon={<RefreshCw size={16} className={syncing ? 'spin' : ''} />}
               onClick={sync}
               disabled={syncing}

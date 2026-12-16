@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookMarked,
@@ -14,8 +14,8 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import { useStudioStore } from '../store/studio';
+import { useAddDialogStore } from '../store/addDialog';
 import { useSyncAction } from '../hooks/useSyncAction';
-import { useToast } from '../components/Toast';
 import { Button } from '../components/Button';
 import { PostListRow } from '../components/PostListRow';
 import { ConnectionPill, Pill } from '../components/StatusPill';
@@ -53,15 +53,13 @@ function monthSeries(posts: { status: string; date: string }[]) {
 }
 
 export function Dashboard() {
-  const navigate = useNavigate();
   const posts = useStudioStore((state) => state.posts);
   const settings = useStudioStore((state) => state.settings);
   const connection = useStudioStore((state) => state.connection);
   const lastSyncAt = useStudioStore((state) => state.lastSyncAt);
   const syncing = useStudioStore((state) => state.syncing);
   const syncKind = useStudioStore((state) => state.syncKind);
-  const createPost = useStudioStore((state) => state.createPost);
-  const toast = useToast();
+  const openAdd = useAddDialogStore((state) => state.openAdd);
   const { run: sync } = useSyncAction();
 
   const visible = useMemo(() => posts.filter((post) => !post.deleted), [posts]);
@@ -103,14 +101,7 @@ export function Dashboard() {
   const now = new Date();
   const empty = visible.length === 0;
 
-  const handleNew = async () => {
-    try {
-      const post = await createPost();
-      navigate(`/posts/${post.id}`);
-    } catch (error) {
-      toast.error('无法新建文章', error instanceof Error ? error.message : undefined);
-    }
-  };
+  const handleNew = () => openAdd('blog');
 
   return (
     <div className="page page--dashboard">

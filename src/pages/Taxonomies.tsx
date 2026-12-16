@@ -1,7 +1,8 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Folder, FolderOpen, PencilLine, Plus, Tag, Tags, Trash2 } from 'lucide-react';
 import { useStudioStore } from '../store/studio';
+import { useAddDialogStore } from '../store/addDialog';
 import { useToast } from '../components/Toast';
 import { PageHeader } from '../components/PageHeader';
 import { Button, IconButton } from '../components/Button';
@@ -42,9 +43,8 @@ export function Taxonomies() {
   const posts = useStudioStore((state) => state.posts);
   const updatePost = useStudioStore((state) => state.updatePost);
   const flushNow = useStudioStore((state) => state.flushNow);
-  const createPost = useStudioStore((state) => state.createPost);
+  const openAdd = useAddDialogStore((state) => state.openAdd);
   const toast = useToast();
-  const navigate = useNavigate();
   const [rename, setRename] = useState<{ kind: Kind; oldName: string; value: string } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<{ kind: Kind; name: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -179,14 +179,7 @@ export function Taxonomies() {
                 variant="secondary"
                 size="sm"
                 icon={<Plus size={15} />}
-                onClick={async () => {
-                  try {
-                    const post = await createPost();
-                    navigate(`/posts/${post.id}`);
-                  } catch (error) {
-                    toast.error('无法新建文章', error instanceof Error ? error.message : undefined);
-                  }
-                }}
+                onClick={() => openAdd('blog')}
               >
                 新建文章
               </Button>

@@ -179,6 +179,9 @@ async function run() {
   console.log('3. pull imported two seed posts and ignored draft README');
 
   await page.getByRole('button', { name: '新建文章' }).click();
+  await page.waitForSelector('#add-title');
+  await page.locator('#add-title').fill('端到端同步测试');
+  await page.locator('.add-content-modal .modal__footer .btn--primary').click();
   await page.waitForSelector('textarea[aria-label="文章标题"]');
   await page.locator('textarea[aria-label="文章标题"]').fill('端到端同步测试');
   await page.locator('textarea[aria-label="Markdown 正文"]').fill('## 测试\n\n这是一篇通过真实 GitHub API 同步的文章。\n');

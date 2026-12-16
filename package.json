@@ -1,9 +1,9 @@
 {
   "name": "yunmo-blog-studio",
   "productName": "云墨博客工作台",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
-  "description": "云墨宇宙个人博客与静态个人站的跨端管理软件：Windows 与 Android，内置本地优先编辑、AI 辅助优化与原子 GitHub 同步。",
+  "description": "云墨宇宙个人博客与静态个人站的跨端管理软件：Windows 与 Android，内置本地优先编辑、网页预览、选择位置添加文件、AI 辅助优化与原子 GitHub 同步。",
   "author": "YunMo",
   "license": "MIT",
   "type": "module",
@@ -25,7 +25,8 @@
     "icons": "node scripts/make-icons.mjs && python3 scripts/make-installer-art.py",
     "test:site": "node scripts/e2e-site.mjs",
     "screenshots:site": "node scripts/e2e-site-screenshots.mjs",
-    "test:ai": "node scripts/e2e-ai.mjs"
+    "test:ai": "node scripts/e2e-ai.mjs",
+    "test:preview": "node scripts/e2e-preview.mjs"
   },
   "dependencies": {
     "dompurify": "^3.5.1",

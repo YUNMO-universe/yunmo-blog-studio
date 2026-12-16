@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Code2,
   ExternalLink,
+  Globe2,
   RefreshCw,
   RotateCcw,
   Sparkles,
@@ -19,9 +20,11 @@ import { LogoMark } from '../components/Brand';
 import { StaticConflictCard } from '../components/StaticConflictCard';
 import { ConfirmDialog } from '../components/Modal';
 import { AiAssistDialog } from '../components/AiAssistDialog';
+import { SitePreviewDialog } from '../components/SitePreviewDialog';
 import { Pill } from '../components/StatusPill';
 import { openExternal } from '../lib/native';
 import { staticPageUrl } from '../lib/staticSite';
+import { buildStaticPreviewDocument, currentPreviewTheme } from '../lib/sitePreview';
 import { staticPendingInfo } from '../lib/staticSync';
 import { relativeTime, formatDateTime } from '../lib/dates';
 import { SITE_PAGES } from '../lib/workspaces';
@@ -42,6 +45,7 @@ export function StaticEditor() {
   const [deleting, setDeleting] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [aiSelection, setAiSelection] = useState<{ start: number; end: number } | null>(null);
+  const [sitePreviewOpen, setSitePreviewOpen] = useState(false);
   const contentRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -53,6 +57,7 @@ export function StaticEditor() {
   useEffect(() => {
     setAiOpen(false);
     setAiSelection(null);
+    setSitePreviewOpen(false);
   }, [id]);
 
   const pending = useMemo(() => (page ? staticPendingInfo(page) : null), [page]);
@@ -164,10 +169,20 @@ export function StaticEditor() {
             </span>
             <Button
               variant="ghost"
+              icon={<Globe2 size={16} />}
+              onClick={() => setSitePreviewOpen(true)}
+              className="editor-site-preview"
+              aria-label="预览网页"
+            >
+              预览网页
+            </Button>
+            <Button
+              variant="ghost"
               icon={<Sparkles size={16} />}
               onClick={openAi}
               disabled={page.deleted || !page.content.trim()}
               className="editor-ai-toggle"
+              aria-label="AI 优化"
             >
               AI 优化
             </Button>
@@ -249,6 +264,19 @@ export function StaticEditor() {
           </p>
         </div>
       </div>
+
+      <SitePreviewDialog
+        open={sitePreviewOpen}
+        onClose={() => setSitePreviewOpen(false)}
+        title={page.title}
+        siteName={settings.siteTitle}
+        documentHtml={
+          sitePreviewOpen
+            ? buildStaticPreviewDocument({ page, settings, theme: currentPreviewTheme() })
+            : ''
+        }
+        liveUrl={staticPageUrl(settings, page.path)}
+      />
 
       <AiAssistDialog
         open={aiOpen}

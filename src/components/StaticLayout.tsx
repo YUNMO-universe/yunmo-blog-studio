@@ -4,6 +4,7 @@ import {
   BookOpen,
   ExternalLink,
   FileCode2,
+  Plus,
   RefreshCw,
   Settings,
   TriangleAlert,
@@ -22,6 +23,7 @@ import { cn } from '../lib/cn';
 import type { StaticSettings } from '../types';
 import { APP_VERSION } from '../lib/version';
 import { BLOG_HOME, SITE_PAGES, SITE_SETTINGS, SITE_SYNC } from '../lib/workspaces';
+import { useAddDialogStore } from '../store/addDialog';
 
 export function StaticShell() {
   const location = useLocation();
@@ -80,6 +82,7 @@ function StaticSidebar() {
   const hasToken = useStaticStore((state) => Boolean(state.token));
   const counts = useCounts();
   const navigate = useNavigate();
+  const openAdd = useAddDialogStore((state) => state.openAdd);
   const { run: sync, syncing } = useStaticSyncAction();
 
   const switchWorkspace = async (target: 'blog' | 'site') => {
@@ -102,6 +105,10 @@ function StaticSidebar() {
           <FileCode2 size={14} aria-hidden="true" />
           <span>{settings.siteTitle}</span>
           <ExternalLink size={12} aria-hidden="true" />
+        </button>
+        <button type="button" className="sidebar-new" onClick={() => openAdd('site')}>
+          <Plus size={17} />
+          添加文件
         </button>
       </div>
 
@@ -186,6 +193,13 @@ function StaticMobileTopbar() {
         </span>
       </button>
       <div className="mobile-topbar__actions">
+        <IconButton
+          label="添加文件"
+          variant="soft"
+          onClick={() => useAddDialogStore.getState().openAdd('site')}
+        >
+          <Plus size={18} />
+        </IconButton>
         <IconButton label="切换到博客" variant="soft" onClick={() => void switchWorkspace()} disabled={syncing || switching}>
           <BookOpen size={18} />
         </IconButton>

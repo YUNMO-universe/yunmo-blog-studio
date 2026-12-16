@@ -703,7 +703,7 @@ export function Settings() {
           <div className="data-row data-row--about">
             <div>
               <strong>关于云墨博客工作台</strong>
-              <p>同时管理个人 Hexo 博客与静态个人站的本地优先管理台：Windows 与 Android 共用同一套界面、同步引擎与 AI 辅助编辑。</p>
+              <p>同时管理个人 Hexo 博客与静态个人站的本地优先管理台：Windows 与 Android 共用同一套界面、同步引擎、网页预览与 AI 辅助编辑。</p>
               <div className="about-meta">
                 <span><Info size={13} /> 版本 {APP_VERSION}</span>
                 <span><ShieldCheck size={13} /> MIT License</span>

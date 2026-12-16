@@ -14,10 +14,13 @@ import { CONNECTION_LABELS, EMPTY_CONNECTION, inspectConnection } from '../lib/c
 import {
   DEFAULT_STATIC_SETTINGS,
   applyStaticRemoteContent,
+  buildNewStaticPageContent,
   isStaticHtmlPath,
   normalizeStaticSettings,
   parseHtmlPage,
   staticPageFromRemote,
+  normalizeStaticPath,
+  validateNewStaticPath,
   validateStaticSettings,
 } from '../lib/staticSite';
 import {
@@ -81,6 +84,7 @@ interface StaticState {
   saveToken: (value: string) => Promise<ConnectionInfo>;
   forgetToken: () => Promise<ConnectionInfo>;
   saveSettings: (next: StaticSettings) => Promise<{ remoteReset: boolean }>;
+  createPage: (input: { path: string; title: string; description: string }) => Promise<StaticPage>;
   updatePage: (id: string, content: string) => StaticPage | null;
   deletePage: (id: string) => Promise<void>;
   restoreDeleted: (id: string) => Promise<void>;
@@ -94,6 +98,7 @@ interface StaticState {
 
 let pendingPageIds = new Set<string>();
 let pageSaveTimer: ReturnType<typeof setTimeout> | null = null;
+let initPromise: Promise<void> | null = null;
 
 function setStorageError(error: unknown): void {
   const message = error instanceof Error ? error.message : String(error);
@@ -567,6 +572,8 @@ export const useStaticStore = create<StaticState>((set, get) => ({
   connection: { ...EMPTY_CONNECTION },
 
   init: async () => {
+    if (initPromise) return initPromise;
+    initPromise = (async () => {
     try {
       const loaded = await loadStaticState();
       let token: string | null = null;
@@ -609,6 +616,10 @@ export const useStaticStore = create<StaticState>((set, get) => ({
     } catch (error) {
       set({ ready: false, bootError: `无法读取个人站本地数据：${(error as Error).message}` });
     }
+  })().finally(() => {
+    initPromise = null;
+  });
+    return initPromise;
   },
 
   checkConnection: checkConnectionInternal,
@@ -673,6 +684,44 @@ export const useStaticStore = create<StaticState>((set, get) => ({
     await saveCurrentMeta();
     await get().checkConnection();
     return { remoteReset };
+  },
+
+  createPage: async ({ path, title, description }) => {
+    const cleanTitle = title.trim();
+    if (!cleanTitle) throw new Error('请填写页面标题。');
+    const cleanPath = normalizeStaticPath(path);
+    const invalid = validateNewStaticPath(cleanPath, get().pages);
+    if (invalid) throw new Error(invalid);
+    const now = nowInput();
+    const content = buildNewStaticPageContent({
+      pages: get().pages,
+      settings: get().settings,
+      path: cleanPath,
+      title: cleanTitle,
+      description: description.trim(),
+      now,
+    });
+    const meta = parseHtmlPage(content, cleanPath);
+    const page: StaticPage = {
+      id: newId('page'),
+      path: cleanPath,
+      title: meta.title,
+      description: meta.description,
+      content,
+      updated: now,
+      createdAt: now,
+      dirty: true,
+      deleted: false,
+      localRev: 1,
+      source: 'local',
+    };
+    set({ pages: [page, ...get().pages] });
+    try {
+      await persistStaticPage(page);
+    } catch (error) {
+      setStorageError(error);
+    }
+    return page;
   },
 
   updatePage: (id, content) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseHtmlPage } from '../src/lib/staticSite';
+import { DEFAULT_STATIC_SETTINGS, buildNewStaticPageContent, parseHtmlPage, validateNewStaticPath } from '../src/lib/staticSite';
 import { planStaticPush, staticPendingInfo, staticSummaryFromPlan } from '../src/lib/staticSync';
 import type { RemoteTree, StaticPage } from '../src/types';
 
@@ -113,5 +113,57 @@ describe('planStaticPush', () => {
     expect(staticPendingInfo(page({ remoteSha: undefined }))?.label).toBe('新建页面');
     expect(staticPendingInfo(page({ deleted: true }))?.label).toBe('待删除');
     expect(staticPendingInfo(page({ dirty: false }))).toBeNull();
+  });
+});
+
+describe('new static page locations', () => {
+  const root = page({
+    id: 'root',
+    path: 'about.html',
+    content: '<html><head><title>关于 — 云墨</title><meta name="description" content="关于"><link rel="stylesheet" href="assets/css/style.css"></head><body><header class="site-header"><nav><a aria-current="page" href="about.html">关于</a></nav></header><main><p>旧内容</p></main></body></html>',
+  });
+  const note = page({
+    id: 'note',
+    path: 'notes/hello-yunmo.html',
+    content: '<html><head><title>你好 — 云墨</title><meta name="description" content="你好"><link rel="stylesheet" href="../assets/css/style.css"></head><body><header><nav><a href="../notes.html">手记</a></nav></header><main><p>旧手记</p></main></body></html>',
+  });
+  const settings = { ...DEFAULT_STATIC_SETTINGS };
+
+  it('validates the chosen path and refuses duplicates', () => {
+    expect(validateNewStaticPath('notes/new-note.html', [root, note])).toBeNull();
+    expect(validateNewStaticPath('notes/hello-yunmo.html', [root, note])).toMatch(/已经存在/);
+    expect(validateNewStaticPath('notes/../about.html', [root, note])).toMatch(/路径/);
+    expect(validateNewStaticPath('notes/no-extension', [root, note])).toMatch(/html/);
+  });
+
+  it('creates a root page with the existing shell and a replaceable main', () => {
+    const html = buildNewStaticPageContent({
+      pages: [root, note],
+      settings,
+      path: 'journal/new-page.html',
+      title: '新页面',
+      description: '页面摘要',
+      now: '2026-12-16T10:00',
+    });
+    expect(html).toContain('<base href="../">');
+    expect(html).toContain('<title>新页面 — 云墨</title>');
+    expect(html).not.toContain('aria-current');
+    expect(html).not.toContain('旧内容');
+    expect(html).toContain('页面摘要');
+  });
+
+  it('creates a note under the notes directory with the note shell', () => {
+    const html = buildNewStaticPageContent({
+      pages: [root, note],
+      settings,
+      path: 'notes/new-note.html',
+      title: '新笔记',
+      description: '手记摘要',
+      now: '2026-12-16T10:00',
+    });
+    expect(html).toContain('<base href="./">');
+    expect(html).toContain('article-page');
+    expect(html).toContain('回到手记');
+    expect(html).not.toContain('旧手记');
   });
 });

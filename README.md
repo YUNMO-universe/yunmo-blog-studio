@@ -6,7 +6,7 @@
 
 **把写作留在本机，把发布交给一次同步。**
 
-一个为个人 Hexo 博客与静态个人站设计的跨端管理台：Windows 桌面端与 Android 移动端共用同一套界面、数据模型和同步引擎。现在同时管理「云墨宇宙」博客与「云墨 · 个人站」，内置 **AI 辅助编辑**，并采用与两个网站同源的薄荷青绿 / 深墨视觉主题。
+一个为个人 Hexo 博客与静态个人站设计的跨端管理台：Windows 桌面端与 Android 移动端共用同一套界面、数据模型和同步引擎。现在同时管理「云墨宇宙」博客与「云墨 · 个人站」，内置 **AI 辅助编辑**、**网页预览**与带位置选择的**添加文件**流程，并采用与两个网站同源的薄荷青绿 / 深墨视觉主题。
 
 可以通过左侧的站点切换在两个工作区之间移动。
 
@@ -22,21 +22,21 @@
 
 ## 下载安装
 
-最新版本：**[v1.2.0 · 两站同源主题 + AI 辅助编辑](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.2.0)**
+最新版本：**[v1.3.0 · 网页预览 + 选择位置添加文件](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.3.0)**
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| Windows 10+ x64 | [YunmoBlogStudio-Setup-1.2.0-win-x64.exe](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.2.0/YunmoBlogStudio-Setup-1.2.0-win-x64.exe) | NSIS 安装程序，约 152 MB |
-| Windows 10+ x64 | [YunmoBlogStudio-1.2.0-win-x64-portable.zip](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.2.0/YunmoBlogStudio-1.2.0-win-x64-portable.zip) | 免安装版，解压后运行 `YunmoBlogStudio.exe` |
-| Android 10+ | [YunmoBlogStudio-1.2.0-android.apk](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.2.0/YunmoBlogStudio-1.2.0-android.apk) | 已签名的 release APK，约 0.6 MB |
+| Windows 10+ x64 | [YunmoBlogStudio-Setup-1.3.0-win-x64.exe](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.3.0/YunmoBlogStudio-Setup-1.3.0-win-x64.exe) | NSIS 安装程序，约 152 MB |
+| Windows 10+ x64 | [YunmoBlogStudio-1.3.0-win-x64-portable.zip](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.3.0/YunmoBlogStudio-1.3.0-win-x64-portable.zip) | 免安装版，解压后运行 `YunmoBlogStudio.exe` |
+| Android 10+ | [YunmoBlogStudio-1.3.0-android.apk](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.3.0/YunmoBlogStudio-1.3.0-android.apk) | 已签名的 release APK，约 0.62 MB |
 
-每个文件名对应的 SHA-256 在 [v1.2.0 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.2.0) 的 `SHA256SUMS-v1.2.0.txt` 中。验证方式：
+每个文件名对应的 SHA-256 在 [v1.3.0 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.3.0) 的 `SHA256SUMS-v1.3.0.txt` 中。验证方式：
 
 ```bash
-sha256sum -c SHA256SUMS-v1.2.0.txt
+sha256sum -c SHA256SUMS-v1.3.0.txt
 ```
 
-> **v1.2.0 更新**：界面换上与「云墨宇宙」博客及「云墨个人站」同源的薄荷青绿 / 深墨主题；博客 Markdown 与个人站 HTML 编辑器都加入 AI 优化，可选择润色、精简、扩写、校对或自定义要求。详见 [v1.2.0 发布说明](docs/RELEASE_NOTES_v1.2.0.md)。
+> **v1.3.0 更新**：编辑器新增网页预览，可看到本地内容套用两个站点线上主题后的网页效果；统一「添加文件」对话框可以选择目标站点与位置（博客草稿/已发布、个人站页面/手记/自定义目录）。详见 [v1.3.0 发布说明](docs/RELEASE_NOTES_v1.3.0.md)。
 >
 > **Windows 提示**：当前没有购买商业代码签名证书，Windows SmartScreen 可能会提示「未知发布者」。请核对 SHA-256，或使用免安装版。源码、构建脚本和产物生成过程全部公开。
 >
@@ -48,6 +48,8 @@ sha256sum -c SHA256SUMS-v1.2.0.txt
 
 - **双站点工作区**：左侧切换「博客」与「个人站」，两个站点各有独立的本地页面库、同步记录和连接设置，共用本机 GitHub 令牌。
 - **AI 辅助编辑**：在 Markdown / HTML 编辑器里选中片段或整篇内容，调用 OpenAI Chat Completions 兼容服务进行润色、精简、扩写、校对或自定义优化；结果先对比审阅，再手动应用。
+- **网页预览**：博客文章与个人站页面可在应用内以线上站点的主题样式预览；支持桌面 / 手机宽度，预览会移除并停用页面脚本。
+- **选择位置添加文件**：一个「添加文件」对话框可切换博客或个人站，并选择草稿 / 已发布、站点页面 / 手记 / 自定义目录；新页面会复用站点现有页头与页脚。
 - **两站同源视觉**：浅色取博客的薄荷纸页、网格与青绿强调，深色取个人站的深墨夜色、星点、青绿光晕与朱砂点缀；随包分发 Space Grotesk、Instrument Sans、JetBrains Mono。
 - **本地优先的写作**：文章、草稿、分类、标签、个人站页面和同步记录保存在本机 IndexedDB；断网也可以继续修改。
 - **文章管理**：新建、编辑、删除、草稿 / 发布切换、搜索、筛选、排序、按标题生成拼音 slug。
@@ -95,6 +97,26 @@ sha256sum -c SHA256SUMS-v1.2.0.txt
 
 AI 请求由应用直接发往你配置的服务地址，不经过云墨自建后端；API Key 和草稿内容只在你主动点击「开始优化」时发送。DeepSeek 已验证可直接从应用内请求，自定义服务需要允许浏览器跨域请求并支持 Chat Completions 接口。AI 可能出错，应用前请检查事实、代码与 HTML 结构。
 
+### 网页预览
+
+- 打开文章或个人站页面，点击编辑器顶栏的 **预览网页**。
+- 博客预览会把本地 Markdown 放进「云墨宇宙」博客当前的线上文章外壳，加载线上 CSS 与字体；个人站预览直接渲染本地 HTML，并加载线上 `assets/css/style.css` 等样式与资源。
+- 可以切换桌面 / 手机宽度；预览框是沙箱 iframe，页面脚本会被移除并停用，避免预览执行任意脚本。完整交互请用「在浏览器打开」查看线上页面。
+- 预览显示的是本地未同步内容；样式依赖线上站点，因此完整效果需要网络。个人站的脚本与音乐后端不会在预览中运行。
+
+### 添加文件与位置选择
+
+侧栏、移动端顶栏和页面头部的 **添加文件** 都会打开同一个对话框：
+
+1. 选择目标站点：**博客文章** 或 **个人站文件**。
+2. 选择位置：
+   - 博客：**草稿**（`source/_drafts`）或 **已发布**（`source/_posts`）；
+   - 个人站：**站点页面**（根目录）、**手记**（`notes/`）或 **自定义目录**。
+3. 填写标题（个人站还可以设置文件名和摘要），对话框会显示最终写入路径。
+4. 创建后直接打开编辑器；个人站新页面会复用已有页面的页头、页脚和样式，并根据目录深度生成 `<base>`。
+
+新页面不会自动加入站点导航；手记文件也不会自动插入 `notes.html` 的手记列表，需要时可在对应页面添加入口。添加过程中只创建 Markdown 或 HTML 内容文件，不支持上传 CSS / JS / 图片等任意资产。
+
 ### 首次使用
 
 1. 打开应用，默认进入博客；点击左侧「个人站」切换到个人站页面。未填写令牌时，两个工作区都会以只读方式拉取公开仓库。
@@ -104,6 +126,7 @@ AI 请求由应用直接发往你配置的服务地址，不经过云墨自建�
    - Repository permissions → **Contents: Read and write**
 4. 保存后，在文章或页面编辑页点击「同步」，或到同步中心点击「立即同步」。
 5. 若要使用 AI 优化，再到 **设置 → AI 辅助** 配置服务地址、模型和自己的 API Key；不配置也不影响编辑、备份与同步。
+6. 点击编辑器顶栏的 **预览网页** 可以查看本地内容的网页效果；点击 **添加文件** 可以选择站点和目录新建 Markdown / HTML 文件。
 
 如果使用经典令牌，需要 `repo` 权限。公开仓库的匿名读取有每小时 60 次 API 限额，填写令牌后是 5,000 次。
 
@@ -111,7 +134,7 @@ AI 请求由应用直接发往你配置的服务地址，不经过云墨自建�
 
 ## 界面预览
 
-> 博客工作区截图使用演示数据；个人站工作区截图显示真实公开站点内容。AI 对话框截图使用本地模拟服务，演示「先审阅、再应用」的流程，不包含真实密钥。
+> 博客工作区截图使用演示数据；个人站工作区截图显示真实公开站点内容。网页预览截图使用站点线上样式渲染本地内容；AI 对话框截图使用本地模拟服务，演示「先审阅、再应用」的流程，不包含真实密钥。
 
 <img src="docs/screenshots/dashboard.png" alt="概览" width="100%" />
 
@@ -178,6 +201,30 @@ AI 辅助：
   </tr>
 </table>
 
+网页预览与位置选择：
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/preview-blog.png" alt="博客文章网页预览" /></td>
+    <td width="50%"><img src="docs/screenshots/preview-site.png" alt="个人站网页预览" /></td>
+  </tr>
+  <tr>
+    <td align="center">博客文章 · 线上文章外壳预览</td>
+    <td align="center">个人站页面 · 线上主题预览</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/add-content-dialog.png" alt="添加文件到博客草稿或已发布文章" /></td>
+    <td width="50%"><img src="docs/screenshots/add-content-site.png" alt="添加文件到个人站页面、手记或自定义目录" /></td>
+  </tr>
+  <tr>
+    <td align="center">添加文件 · 博客位置</td>
+    <td align="center">添加文件 · 个人站位置</td>
+  </tr>
+</table>
+
 更多截图在 [`docs/screenshots`](docs/screenshots)。
 
 ## 本地开发
@@ -223,22 +270,23 @@ ANDROID_KEY_PASSWORD=... \
 npm run build:android
 ```
 
-官方 v1.2.0 Android APK 与 Windows 安装包使用维护者保存在本地的发布密钥签名；源码仓库不包含这些私钥。社区自行构建的 APK 需要使用自己的签名密钥，不能直接覆盖官方安装。
+官方 v1.3.0 Android APK 与 Windows 安装包使用维护者保存在本地的发布密钥签名；源码仓库不包含这些私钥。社区自行构建的 APK 需要使用自己的签名密钥，不能直接覆盖官方安装。
 
 ### 测试与验证
 
 ```bash
-npm run test:unit       # 37 个单元测试
+npm run test:unit       # 40 个单元测试
 npm run preview -- --host 127.0.0.1 --port 4173
 npm run test:ui         # 本地 UI 流程（读取公开博客、编辑、预览、备份等）
 npm run test:github     # 博客真实 GitHub 读写集成测试
 npm run test:site       # 个人站真实 GitHub 读写集成测试
 npm run test:ai         # AI 设置、保存与编辑器优化流程（模拟 AI 服务）
+npm run test:preview    # 博客/个人站网页预览与选择位置添加文件
 npm run screenshots     # 用演示数据重新生成博客工作区截图
 npm run screenshots:site # 读取真实个人站并重新生成个人站截图（需要 GITHUB_TOKEN）
 ```
 
-`test:ui`、`test:github`、`test:site`、`test:ai`、`screenshots`、`screenshots:site` 需要先启动 `npm run preview`。`test:ui` 与 `test:ai` 可选设置 `GITHUB_TOKEN` 以避免匿名 API 限额；`test:github`、`test:site`、`screenshots:site` 需要设置 `GITHUB_TOKEN`，其中 `test:github` 与 `test:site` 会分别创建和删除一个临时私有仓库；`test:ai` 用模拟服务代替真实 AI 请求，但仍会读取公开博客和个人站。不要在不信任的环境中运行它们。
+`test:ui`、`test:github`、`test:site`、`test:ai`、`test:preview`、`screenshots`、`screenshots:site` 需要先启动 `npm run preview`。`test:ui`、`test:ai` 与 `test:preview` 可选设置 `GITHUB_TOKEN` 以避免匿名 API 限额；`test:github`、`test:site`、`screenshots:site` 需要设置 `GITHUB_TOKEN`，其中 `test:github` 与 `test:site` 会分别创建和删除一个临时私有仓库；`test:ai` 用模拟服务代替真实 AI 请求；`test:preview` 会读取两个真实站点并在当前浏览器上下文中创建本地文章/页面，但不会同步到 GitHub。不要在不信任的环境中运行它们。
 
 Windows 构建脚本会：
 
@@ -265,7 +313,7 @@ yunmo-blog-studio/
 │  ├─ store/                # 博客与个人站状态、两套 IndexedDB、冲突与同步执行
 │  ├─ components/           # 设计系统、站点切换与页面部件
 │  ├─ pages/                # 概览、文章、编辑器、分类标签、同步、设置、个人站工作区
-│  └─ styles/               # 薄荷纸页 / 深夜墨色的设计系统
+│  └─ styles/               # 薄荷纸页 / 深夜墨色的设计系统与预览样式
 ├─ electron/                # Windows 主进程与 preload
 ├─ android/                 # Android 原生 WebView 壳与资源
 ├─ installer/windows/       # NSIS 安装脚本与安装向导图片
@@ -282,17 +330,20 @@ yunmo-blog-studio/
 - 令牌只写入当前设备的 Windows 安全存储或 Android Keystore；Web 预览环境才回退到浏览器 localStorage，并会在设置页明确提示。
 - AI API Key 与 GitHub 令牌分开存储，使用同样的系统安全存储通道；Backup JSON 不包含两者。AI 草稿只在你点击「开始优化」后发送到你配置的服务地址。
 - 备份 JSON 不包含 GitHub 令牌或 AI API Key。
-- 渲染 Markdown 预览时使用 DOMPurify 清洗，应用页面设置严格 CSP。AI 需要请求用户配置的 HTTPS 服务，因此 `connect-src` 放开到 HTTPS；默认仍只允许同源脚本。
+- 渲染 Markdown 预览时使用 DOMPurify 清洗，应用页面设置严格 CSP。AI 需要请求用户配置的 HTTPS 服务，因此 `connect-src` 放开到 HTTPS；预览 iframe 只为两个站点开放 `style-src` / `font-src` / `frame-src` / `base-uri`，预览文档会移除脚本、iframe、object、meta refresh 与内联事件并在沙箱中运行。
 - 桌面端使用 `contextIsolation`、沙箱 preload 和自定义安全协议，禁用页面内跳转；外部链接交给系统浏览器打开。
 - Android 只申请 `INTERNET` 权限；文件保存使用 MediaStore Downloads，不申请存储权限。
+- 网页预览使用 `sandbox` iframe，不执行页面脚本；个人站预加载的 CSS 与本地 HTML 只用于展示，不把本地内容写入线上站点。
 - 图片上传前会在本地压缩为 WebP（GIF 保留动画）；HTML 上传仅接受常见图片 MIME。
 
 ## 已知边界
 
 - 博客只管理 Markdown 文章与图片，不修改 Hexo 配置、主题、评论系统或生成产物；个人站当前以 HTML 页面为编辑单位，不提供 CSS / JS / 图片资源的可视化编辑。
-- 个人站当前支持修改、删除现有页面并同步；新增 HTML 页面需要在仓库中添加文件，并自行更新手记列表或导航入口。个人站编辑器不内嵌实时渲染预览，可通过「打开线上页面」查看已发布版本。
+- 个人站支持修改、删除现有页面，也可以在「添加文件」中选择页面 / 手记 / 自定义目录新建 HTML 文件后同步；新增页面不会自动加入导航，手记不会自动写入 `notes.html` 列表。编辑器提供网页预览，但预览不执行页面脚本，完整交互通过「打开线上页面」查看。
 - 分类为扁平列表；如果远端文章使用了嵌套分类，当前管理台会把它们展开为扁平分类。请先保留原始文件作为备份。
 - AI 优化需要用户自备 OpenAI Chat Completions 兼容服务与 API Key，应用不内置密钥；输出可能被截断或改坏结构，应用前应检查，失败时长文本可改用「只优化选中片段」。`test:ai` 使用模拟服务，未对真实付费模型做自动化测试。
+- 网页预览依赖线上站点样式与资源，博客预览是应用内的文章外壳近似，不是完整的 Hexo 构建；个人站预览停用脚本，音乐等交互不会运行。
+- 添加文件当前只创建 Markdown 或 HTML 内容文件，不能上传任意 CSS / JS / 图片资源，也不会自动把新页面加入站点导航或把新笔记加入 `notes.html` 手记列表。
 - 不提供实时多人协作；冲突通过同步中心的显式选择解决。
 - Windows 安装程序未做商业代码签名，可能触发 SmartScreen。
 - 不提供自动更新；升级请下载新的安装包或 APK。

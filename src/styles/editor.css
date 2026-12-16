@@ -573,11 +573,13 @@
   }
 
   .editor-settings-toggle span,
-  .editor-ai-toggle span {
+  .editor-ai-toggle span,
+  .editor-site-preview span {
     display: none;
   }
 
-  .editor-ai-toggle {
+  .editor-ai-toggle,
+  .editor-site-preview {
     width: 36px;
     padding: 0;
   }
