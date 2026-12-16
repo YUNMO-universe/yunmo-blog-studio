@@ -20,20 +20,25 @@
 
 ## 下载安装
 
-最新版本：**[v1.0.0 Releases](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.0)**
+最新版本：**[v1.0.1（Android 访问令牌修复）](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.1)**
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| Windows 10+ x64 | [YunmoBlogStudio-Setup-1.0.0-win-x64.exe](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.0.0/YunmoBlogStudio-Setup-1.0.0-win-x64.exe) | NSIS 安装程序，约 108 MB，无需管理员权限 |
+| Windows 10+ x64 | [YunmoBlogStudio-Setup-1.0.0-win-x64.exe](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.0.0/YunmoBlogStudio-Setup-1.0.0-win-x64.exe) | NSIS 安装程序，约 108 MB；Windows 端本次未改动 |
 | Windows 10+ x64 | [YunmoBlogStudio-1.0.0-win-x64-portable.zip](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.0.0/YunmoBlogStudio-1.0.0-win-x64-portable.zip) | 免安装版，解压后运行 `YunmoBlogStudio.exe` |
-| Android 10+ | [YunmoBlogStudio-1.0.0-android.apk](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.0.0/YunmoBlogStudio-1.0.0-android.apk) | 已签名的 release APK，约 0.5 MB |
+| Android 10+ | [YunmoBlogStudio-1.0.1-android.apk](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.0.1/YunmoBlogStudio-1.0.1-android.apk) | 已签名的 release APK，约 0.5 MB |
 
-每个文件名对应的 SHA-256 在 [Release 页面](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.0) 的 `SHA256SUMS-v1.0.0.txt` 中。验证方式：
+`v1.0.1` 是 Android 修复版；Windows 安装包本次没有改动，继续使用 `v1.0.0`。Android 产物校验和在 [v1.0.1 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.1)，Windows 产物校验和在 [v1.0.0 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.0)。验证方式：
 
 ```bash
+# Android 1.0.1
+sha256sum -c SHA256SUMS-v1.0.1.txt
+# Windows 1.0.0
 sha256sum -c SHA256SUMS-v1.0.0.txt
 ```
 
+> **v1.0.1 修复**：Android 端保存访问令牌失败的问题已修复，Android 用户请升级到本版本。[发布说明](docs/RELEASE_NOTES_v1.0.1.md)
+>
 > **Windows 提示**：当前没有购买商业代码签名证书，Windows SmartScreen 可能会提示「未知发布者」。请核对 SHA-256，或使用免安装版。源码、构建脚本和产物生成过程全部公开。
 >
 > **Android 提示**：安装 APK 时需要在系统中允许「安装未知应用」。官方 release 使用固定的维护者签名密钥，后续版本可直接覆盖安装。
@@ -166,7 +171,7 @@ ANDROID_KEY_PASSWORD=... \
 npm run build:android
 ```
 
-官方 v1.0.0 安装包使用维护者保存在本地的发布密钥签名；源码仓库不包含该私钥。社区自行构建的 APK 需要使用自己的签名密钥，不能直接覆盖官方安装。
+官方 Android v1.0.1 APK 使用维护者保存在本地的发布密钥签名；Windows 1.0.0 安装包同样使用固定维护者密钥；源码仓库不包含这些私钥。社区自行构建的 APK 需要使用自己的签名密钥，不能直接覆盖官方安装。
 
 ### 测试与验证
 

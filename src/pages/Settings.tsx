@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { zipSync, strToU8 } from 'fflate';
 import { useStudioStore } from '../store/studio';
+import { APP_VERSION } from '../lib/version';
 import { useToast } from '../components/Toast';
 import { PageHeader } from '../components/PageHeader';
 import { Button } from '../components/Button';
@@ -701,7 +702,7 @@ export function Settings() {
               <strong>关于云墨博客工作台</strong>
               <p>一个为个人 Hexo 博客设计的本地优先管理台：Windows 与 Android 共用同一套界面与同步引擎。</p>
               <div className="about-meta">
-                <span><Info size={13} /> 版本 1.0.0</span>
+                <span><Info size={13} /> 版本 {APP_VERSION}</span>
                 <span><ShieldCheck size={13} /> MIT License</span>
                 <span><FolderGit2 size={13} /> 源码公开在 GitHub</span>
               </div>

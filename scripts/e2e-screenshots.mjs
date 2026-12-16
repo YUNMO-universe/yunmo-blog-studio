@@ -248,6 +248,33 @@ const logs = [
 
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1120 }, deviceScaleFactor: 1, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
+// Screenshots use demo content. Keep the connection state deterministic even when
+// the unauthenticated GitHub API rate limit has been exhausted by local tests.
+await context.route('https://api.github.com/**', async (route) => {
+  const request = route.request();
+  if (request.method() === 'OPTIONS') {
+    await route.fulfill({
+      status: 204,
+      headers: {
+        'access-control-allow-origin': '*',
+        'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+        'access-control-allow-headers': 'authorization, content-type, x-github-api-version, accept',
+      },
+    });
+    return;
+  }
+  await route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    headers: { 'access-control-allow-origin': '*' },
+    body: JSON.stringify({
+      full_name: 'YUNMO-universe/yunmo-universe.github.io',
+      private: false,
+      default_branch: 'main',
+      permissions: { push: false, admin: false, maintain: false },
+    }),
+  });
+});
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (error) => errors.push(error.message));

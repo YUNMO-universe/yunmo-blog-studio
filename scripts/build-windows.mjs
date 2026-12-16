@@ -138,8 +138,8 @@ async function patchExecutable(source, destination) {
     Comments: 'A local-first personal Hexo blog studio.',
   };
   for (const info of versionInfos) {
-    info.setFileVersion('1.0.0.0');
-    info.setProductVersion('1.0.0.0');
+    info.setFileVersion(`${version}.0`);
+    info.setProductVersion(`${version}.0`);
     const languages = info.getAllLanguagesForStringValues();
     const targets = languages.length ? languages : [{ lang: 1033, codepage: 1200 }];
     for (const language of targets) {

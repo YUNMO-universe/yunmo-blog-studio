@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -5,6 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ICON = ROOT / 'assets' / 'png' / 'icon-1024.png'
 OUT = ROOT / 'installer' / 'windows'
 OUT.mkdir(parents=True, exist_ok=True)
+VERSION = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
 
 SERIF_BOLD = ('/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc', 2)
 SANS_REGULAR = ('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', 2)
@@ -74,7 +76,7 @@ draw.text((82, 155), '把写作留在本机，', font=tagline, fill=(222, 214, 1
 draw.text((82, 171), '把发布交给一次同步。', font=tagline, fill=(222, 214, 199, 235), anchor='ma')
 label_font = font(SANS_REGULAR, 7)
 draw.text((82, 268), 'LOCAL FIRST  ·  GITHUB READY', font=font(SANS_BOLD, 6), fill=(158, 154, 140, 225), anchor='ma')
-draw.text((82, 288), 'v1.0.0', font=label_font, fill=(108, 110, 98, 235), anchor='ma')
+draw.text((82, 288), f'v{VERSION}', font=label_font, fill=(108, 110, 98, 235), anchor='ma')
 welcome.convert('RGB').save(OUT / 'welcome.bmp')
 
 print('installer artwork generated')

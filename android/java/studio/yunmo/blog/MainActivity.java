@@ -40,7 +40,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
-import java.security.SecureRandom;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -364,9 +363,9 @@ public class MainActivity extends Activity {
         public String getVersionName() {
             try {
                 PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
-                return info.versionName == null ? "1.0.0" : info.versionName;
+                return info.versionName == null ? "1.0.1" : info.versionName;
             } catch (Exception error) {
-                return "1.0.0";
+                return "1.0.1";
             }
         }
 
@@ -472,10 +471,14 @@ public class MainActivity extends Activity {
         }
         try {
             SecretKey key = loadTokenKey(true);
-            byte[] iv = new byte[12];
-            new SecureRandom().nextBytes(iv);
             Cipher cipher = Cipher.getInstance(TOKEN_CIPHER);
-            cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, iv));
+            // The key is generated with setRandomizedEncryptionRequired(true), so the
+            // Keystore must generate the IV. Supplying one ourselves makes init fail.
+            cipher.init(Cipher.ENCRYPT_MODE, key);
+            byte[] iv = cipher.getIV();
+            if (iv == null) {
+                throw new IllegalStateException("Keystore did not provide an IV");
+            }
             byte[] cipherText = cipher.doFinal(value.getBytes(StandardCharsets.UTF_8));
             String stored = Base64.encodeToString(iv, Base64.NO_WRAP)
                     + "."

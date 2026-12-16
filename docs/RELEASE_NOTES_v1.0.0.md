@@ -2,6 +2,8 @@
 
 **把写作留在本机，把发布交给一次同步。**
 
+> **注意**：v1.0.0 的 Android APK 存在无法保存访问令牌的问题，请 Android 用户使用 [v1.0.1](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.1)。Windows 安装包不受影响。
+
 这是云墨博客工作台的第一个正式版本：Windows 与 Android 共用一套本地优先的写作界面和 GitHub 同步引擎。
 
 ## 下载

@@ -17,6 +17,7 @@ import { pendingInfo } from '../lib/sync';
 import { siteHomeUrl } from '../lib/paths';
 import { openExternal } from '../lib/native';
 import { cn } from '../lib/cn';
+import { APP_VERSION } from '../lib/version';
 import { Brand, LogoMark } from './Brand';
 import { useSyncAction } from '../hooks/useSyncAction';
 import { useToast } from './Toast';
@@ -165,7 +166,7 @@ function Sidebar() {
           </IconButton>
         </div>
         <div className="sidebar__foot">
-          <span>v1.0.0</span>
+          <span>v{APP_VERSION}</span>
           <span>本地优先 · GitHub 驱动</span>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { LoaderCircle, RefreshCw } from 'lucide-react';
 import { useStudioStore } from '../store/studio';
 import { LogoMark } from './Brand';
 import { Button } from './Button';
+import { APP_VERSION } from '../lib/version';
 
 export function BootScreen() {
   const bootError = useStudioStore((state) => state.bootError);
@@ -33,7 +34,7 @@ export function BootScreen() {
           </div>
         )}
       </div>
-      <span className="boot-screen__version">v1.0.0</span>
+      <span className="boot-screen__version">v{APP_VERSION}</span>
     </div>
   );
 }
