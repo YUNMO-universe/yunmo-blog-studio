@@ -5,6 +5,12 @@ import fs from 'node:fs/promises';
 const base = process.env.E2E_BASE || 'http://127.0.0.1:4173/';
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai', acceptDownloads: true });
+const token = process.env.GITHUB_TOKEN;
+if (token) {
+  await context.addInitScript((value) => {
+    try { localStorage.setItem('yunmo.writer.token', value); } catch { /* ignore */ }
+  }, token);
+}
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (err) => errors.push(err.message));

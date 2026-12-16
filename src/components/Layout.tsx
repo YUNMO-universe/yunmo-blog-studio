@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   BookOpen,
@@ -10,6 +10,7 @@ import {
   Settings,
   Tags,
   TriangleAlert,
+  UserRound,
   X,
 } from 'lucide-react';
 import { useStudioStore } from '../store/studio';
@@ -22,6 +23,8 @@ import { Brand, LogoMark } from './Brand';
 import { useSyncAction } from '../hooks/useSyncAction';
 import { useToast } from './Toast';
 import { IconButton } from './Button';
+import { WorkspaceTabs } from './WorkspaceTabs';
+import { SITE_HOME } from '../lib/workspaces';
 
 export function AppShell() {
   const location = useLocation();
@@ -103,11 +106,21 @@ function Sidebar() {
   const counts = useCounts();
   const navigate = useNavigate();
   const { run: sync, syncing } = useSyncAction();
+  const [switchingSite, setSwitchingSite] = useState(false);
+
+  const switchWorkspace = async (target: 'blog' | 'site') => {
+    if (target !== 'site' || syncing || switchingSite) return;
+    setSwitchingSite(true);
+    await useStudioStore.getState().flushNow();
+    setSwitchingSite(false);
+    navigate(SITE_HOME);
+  };
 
   return (
     <aside className="sidebar">
       <div className="sidebar__top">
         <Brand subtitle="BLOG STUDIO" />
+        <WorkspaceTabs active="blog" onSwitch={(target) => void switchWorkspace(target)} disabled={syncing || switchingSite} />
         <button
           type="button"
           className="sidebar__site"
@@ -174,7 +187,7 @@ function Sidebar() {
   );
 }
 
-function SidebarItem({
+export function SidebarItem({
   to,
   icon,
   label,
@@ -210,6 +223,15 @@ function MobileTopbar() {
   const counts = useCounts();
   const { run: sync, syncing, token } = useSyncAction();
   const navigate = useNavigate();
+  const [switchingSite, setSwitchingSite] = useState(false);
+
+  const switchWorkspace = async () => {
+    if (syncing || switchingSite) return;
+    setSwitchingSite(true);
+    await useStudioStore.getState().flushNow();
+    setSwitchingSite(false);
+    navigate(SITE_HOME);
+  };
 
   return (
     <header className="mobile-topbar">
@@ -220,14 +242,24 @@ function MobileTopbar() {
           <small>{counts.attention ? `${counts.attention} 项待同步` : connection.label}</small>
         </span>
       </button>
-      <IconButton
-        label={syncing ? '正在同步' : token ? '同步博客' : '刷新博客'}
-        variant="soft"
-        onClick={sync}
-        disabled={syncing}
-      >
-        <RefreshCw size={18} className={syncing ? 'spin' : ''} />
-      </IconButton>
+      <div className="mobile-topbar__actions">
+        <IconButton
+          label="切换到个人站"
+          variant="soft"
+          onClick={() => void switchWorkspace()}
+          disabled={syncing || switchingSite}
+        >
+          <UserRound size={18} />
+        </IconButton>
+        <IconButton
+          label={syncing ? '正在同步' : token ? '同步博客' : '刷新博客'}
+          variant="soft"
+          onClick={sync}
+          disabled={syncing}
+        >
+          <RefreshCw size={18} className={syncing ? 'spin' : ''} />
+        </IconButton>
+      </div>
     </header>
   );
 }

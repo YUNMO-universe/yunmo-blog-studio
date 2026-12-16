@@ -700,7 +700,7 @@ export function Settings() {
           <div className="data-row data-row--about">
             <div>
               <strong>关于云墨博客工作台</strong>
-              <p>一个为个人 Hexo 博客设计的本地优先管理台：Windows 与 Android 共用同一套界面与同步引擎。</p>
+              <p>同时管理个人 Hexo 博客与静态个人站的本地优先管理台：Windows 与 Android 共用同一套界面与同步引擎。</p>
               <div className="about-meta">
                 <span><Info size={13} /> 版本 {APP_VERSION}</span>
                 <span><ShieldCheck size={13} /> MIT License</span>
@@ -714,7 +714,7 @@ export function Settings() {
         </section>
 
         <footer className="settings-footer">
-          <span>云墨博客工作台 · 为「云墨宇宙」而作</span>
+          <span>云墨博客工作台 · 为「云墨宇宙」与「云墨个人站」而作</span>
           <span>所有文章与设置优先保存在这台设备上。</span>
         </footer>
       </div>

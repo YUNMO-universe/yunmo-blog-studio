@@ -1,7 +1,6 @@
 ﻿Unicode True
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
-SetCompressorDictSize 64
+SetCompressor /SOLID zlib
 
 !include "MUI2.nsh"
 !include "LogicLib.nsh"

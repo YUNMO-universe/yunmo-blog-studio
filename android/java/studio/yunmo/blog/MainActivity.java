@@ -363,9 +363,9 @@ public class MainActivity extends Activity {
         public String getVersionName() {
             try {
                 PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
-                return info.versionName == null ? "1.0.1" : info.versionName;
+                return info.versionName == null ? "1.1.0" : info.versionName;
             } catch (Exception error) {
-                return "1.0.1";
+                return "1.1.0";
             }
         }
 

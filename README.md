@@ -6,7 +6,9 @@
 
 **把写作留在本机，把发布交给一次同步。**
 
-一个为个人 Hexo 博客设计的跨端管理台：Windows 桌面端与 Android 移动端共用同一套界面、数据模型和同步引擎。
+一个为个人 Hexo 博客与静态个人站设计的跨端管理台：Windows 桌面端与 Android 移动端共用同一套界面、数据模型和同步引擎。
+
+现在同时管理「云墨宇宙」博客与「云墨 · 个人站」，可以通过左侧的站点切换在两个工作区之间移动。
 
 [![Release](https://img.shields.io/github/v/release/YUNMO-universe/yunmo-blog-studio?style=flat-square&color=b4442e)](https://github.com/YUNMO-universe/yunmo-blog-studio/releases)
 [![License](https://img.shields.io/github/license/YUNMO-universe/yunmo-blog-studio?style=flat-square)](LICENSE)
@@ -20,24 +22,21 @@
 
 ## 下载安装
 
-最新版本：**[v1.0.1（Android 访问令牌修复）](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.1)**
+最新版本：**[v1.1.0 · 博客 + 个人站双工作区](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.1.0)**
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| Windows 10+ x64 | [YunmoBlogStudio-Setup-1.0.0-win-x64.exe](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.0.0/YunmoBlogStudio-Setup-1.0.0-win-x64.exe) | NSIS 安装程序，约 108 MB；Windows 端本次未改动 |
-| Windows 10+ x64 | [YunmoBlogStudio-1.0.0-win-x64-portable.zip](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.0.0/YunmoBlogStudio-1.0.0-win-x64-portable.zip) | 免安装版，解压后运行 `YunmoBlogStudio.exe` |
-| Android 10+ | [YunmoBlogStudio-1.0.1-android.apk](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.0.1/YunmoBlogStudio-1.0.1-android.apk) | 已签名的 release APK，约 0.5 MB |
+| Windows 10+ x64 | [YunmoBlogStudio-Setup-1.1.0-win-x64.exe](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.1.0/YunmoBlogStudio-Setup-1.1.0-win-x64.exe) | NSIS 安装程序，约 152 MB |
+| Windows 10+ x64 | [YunmoBlogStudio-1.1.0-win-x64-portable.zip](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.1.0/YunmoBlogStudio-1.1.0-win-x64-portable.zip) | 免安装版，解压后运行 `YunmoBlogStudio.exe` |
+| Android 10+ | [YunmoBlogStudio-1.1.0-android.apk](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/download/v1.1.0/YunmoBlogStudio-1.1.0-android.apk) | 已签名的 release APK，约 0.5 MB |
 
-`v1.0.1` 是 Android 修复版；Windows 安装包本次没有改动，继续使用 `v1.0.0`。Android 产物校验和在 [v1.0.1 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.1)，Windows 产物校验和在 [v1.0.0 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.0.0)。验证方式：
+每个文件名对应的 SHA-256 在 [v1.1.0 Release](https://github.com/YUNMO-universe/yunmo-blog-studio/releases/tag/v1.1.0) 的 `SHA256SUMS-v1.1.0.txt` 中。验证方式：
 
 ```bash
-# Android 1.0.1
-sha256sum -c SHA256SUMS-v1.0.1.txt
-# Windows 1.0.0
-sha256sum -c SHA256SUMS-v1.0.0.txt
+sha256sum -c SHA256SUMS-v1.1.0.txt
 ```
 
-> **v1.0.1 修复**：Android 端保存访问令牌失败的问题已修复，Android 用户请升级到本版本。[发布说明](docs/RELEASE_NOTES_v1.0.1.md)
+> **v1.1.0 更新**：新增「个人站」工作区，可读取、编辑并同步 yunmo-site 的 HTML 页面与手记；同时包含 Android 访问令牌保存修复。详见 [v1.1.0 发布说明](docs/RELEASE_NOTES_v1.1.0.md)。
 >
 > **Windows 提示**：当前没有购买商业代码签名证书，Windows SmartScreen 可能会提示「未知发布者」。请核对 SHA-256，或使用免安装版。源码、构建脚本和产物生成过程全部公开。
 >
@@ -45,50 +44,54 @@ sha256sum -c SHA256SUMS-v1.0.0.txt
 
 ## 它在做什么
 
-云墨博客工作台直接管理写作分支里的 Markdown 文件。你的博客仍然由 Hexo 和 GitHub Actions 构建，管理台只负责**把「写文章」这件事变得顺手**。
+云墨博客工作台现在管理两个现有站点：云墨宇宙博客（Hexo）与云墨个人站（手写 HTML）。你的博客仍然由 Hexo 和 GitHub Actions 构建，个人站仍然由 GitHub Pages 从 HTML 发布；管理台只负责让内容修改、检查和同步变得可控。
 
-- **本地优先的写作**：文章、草稿、分类、标签和同步记录保存在本机 IndexedDB；断网也可以继续写。
+- **双站点工作区**：左侧切换「博客」与「个人站」，两个站点各有独立的本地页面库、同步记录和连接设置，共用本机 GitHub 令牌。
+- **本地优先的写作**：文章、草稿、分类、标签、个人站页面和同步记录保存在本机 IndexedDB；断网也可以继续修改。
 - **文章管理**：新建、编辑、删除、草稿 / 发布切换、搜索、筛选、排序、按标题生成拼音 slug。
 - **Markdown 编辑器**：编辑 / 预览 / 分栏、实时渲染、工具栏、字数与预计阅读时间、`Ctrl/⌘ + S`。
+- **个人站 HTML 编辑器**：读取 yunmo-site 仓库中的 HTML 页面与手记，显示从 `<title>`、meta 提取的标题和摘要；支持源码编辑、自动保存、删除与恢复、页面级同步。
 - **分类与标签**：从文章自动汇总，支持重命名、合并、删除，并批量应用到本地文章。
 - **图片上传**：从相册选择或拖入图片，自动转 WebP 并上传到写作分支，插入 Markdown；也可插入图片链接。
 - **一键同步**：把本地的创建、修改、移动、删除合并成**一个原子 Git 提交**，再读取远端变化。
-- **冲突保护**：两边同时修改同一篇文章时不会静默覆盖，冲突会留在同步中心等你选择。
-- **只读模式**：不填写令牌也能读取公开仓库的文章；本地修改会保留，但不会上传。
-- **备份与迁移**：导出完整 JSON 备份或 Markdown 压缩包，导入备份恢复本机数据；备份不包含访问令牌。
+- **冲突保护**：两边同时修改同一篇文章或页面时不会静默覆盖，冲突会留在同步中心等你选择。
+- **只读模式**：不填写令牌也能读取公开仓库的文章和 HTML 页面；本地修改会保留，但不会上传。
+- **博客备份与迁移**：导出完整 JSON 备份或 Markdown 压缩包，导入备份恢复本机数据；备份不包含访问令牌。
 - **双端体验**：Windows 桌面与 Android 手机共用响应式界面；桌面支持原生菜单、快捷键、系统安全存储，Android 支持硬件返回键、Keystore 和下载目录导出。
 - **外观**：纸张浅色、深夜墨色，或跟随系统。
 
 ## 工作方式
 
-默认连接的博客是 [`YUNMO-universe/yunmo-universe.github.io`](https://github.com/YUNMO-universe/yunmo-universe.github.io) 的 `source` 分支，文章目录为 `source/_posts`，草稿目录为 `source/_drafts`，图片上传目录为 `source/images/studio`。
+管理台同时连接两个现有仓库：
+
+- **博客**：[`YUNMO-universe/yunmo-universe.github.io`](https://github.com/YUNMO-universe/yunmo-universe.github.io) 的 `source` 分支，文章目录 `source/_posts`、草稿目录 `source/_drafts`、图片目录 `source/images/studio`。
+- **个人站**：[`YUNMO-universe/yunmo-site`](https://github.com/YUNMO-universe/yunmo-site) 的 `master` 分支，读取仓库里的 HTML 页面，并用 `notes/` 识别手记。
 
 ```text
-写作（本地 IndexedDB）
+博客 Markdown / 个人站 HTML（本地 IndexedDB）
         │
         ▼
 一次同步
-  ├─ 读取 source 分支的最新目录树
+  ├─ 读取对应仓库的最新目录树
   ├─ 按 blob SHA 检测远端是否变化
   ├─ 通过 Git Data API 创建 blobs / tree / commit
-  ├─ 更新 source 分支引用（一次原子提交）
+  ├─ 更新 source / master 分支引用（一次原子提交）
   └─ 再拉取远端，更新本地副本与冲突
         │
-        ▼
-GitHub Actions（原博客已有）
-  └─ Hexo build → main 分支 → GitHub Pages
+        ├─ 博客：GitHub Actions → Hexo build → main 分支 → GitHub Pages
+        └─ 个人站：现有部署流程 → GitHub Pages
 ```
 
-管理台不会直接改动生成后的 `main` 分支，也不会修改 `_config.yml` 或主题配置。它只读写写作分支里的 Markdown 与图片。
+博客工作区不会直接改动生成后的 `main` 分支，也不会修改 `_config.yml` 或主题配置；个人站工作区直接读写 HTML 源文件，由现有部署流程重新发布。
 
 ### 首次使用
 
-1. 打开应用。未填写令牌时，它会以只读方式拉取公开仓库的文章。
-2. 要提交本地修改，请到 **设置 → 访问令牌** 填写一个能访问博客仓库的 GitHub 令牌。
+1. 打开应用，默认进入博客；点击左侧「个人站」切换到个人站页面。未填写令牌时，两个工作区都会以只读方式拉取公开仓库。
+2. 要提交本地修改，请在任一工作区的 **设置 → 访问令牌** 填写一个能访问两个仓库的 GitHub 令牌。令牌由博客和个人站共用。
 3. 推荐使用 **Fine-grained personal access token**：
-   - 仅选择 `YUNMO-universe/yunmo-universe.github.io` 这一个仓库
+   - 选择 `YUNMO-universe/yunmo-universe.github.io` 与 `YUNMO-universe/yunmo-site` 两个仓库
    - Repository permissions → **Contents: Read and write**
-4. 保存后，在文章编辑页点击「同步到博客」，或在同步中心点击「立即同步」。
+4. 保存后，在文章或页面编辑页点击「同步」，或到同步中心点击「立即同步」。
 
 如果使用经典令牌，需要 `repo` 权限。公开仓库的匿名读取有每小时 60 次 API 限额，填写令牌后是 5,000 次。
 
@@ -96,7 +99,7 @@ GitHub Actions（原博客已有）
 
 ## 界面预览
 
-> 以下截图使用演示数据，仅用于展示界面与交互。
+> 博客工作区截图使用演示数据；个人站工作区截图显示真实公开站点内容。
 
 <img src="docs/screenshots/dashboard.png" alt="概览" width="100%" />
 
@@ -123,6 +126,30 @@ GitHub Actions（原博客已有）
     <td align="center">移动端编辑</td>
     <td align="center">移动端文章</td>
     <td align="center">深夜墨色主题</td>
+  </tr>
+</table>
+
+个人站工作区：
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/site-pages.png" alt="个人站页面列表" /></td>
+    <td width="50%"><img src="docs/screenshots/site-editor.png" alt="个人站 HTML 编辑器" /></td>
+  </tr>
+  <tr>
+    <td align="center">个人站页面列表 · 页面 / 手记 / 待同步</td>
+    <td align="center">HTML 源码编辑 · 本地保存 · 同步</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/screenshots/site-mobile-pages.png" alt="Android 个人站页面列表" /></td>
+    <td width="25%"><img src="docs/screenshots/site-mobile-editor.png" alt="Android 个人站编辑器" /></td>
+  </tr>
+  <tr>
+    <td align="center">移动端个人站页面</td>
+    <td align="center">移动端 HTML 编辑</td>
   </tr>
 </table>
 
@@ -171,19 +198,21 @@ ANDROID_KEY_PASSWORD=... \
 npm run build:android
 ```
 
-官方 Android v1.0.1 APK 使用维护者保存在本地的发布密钥签名；Windows 1.0.0 安装包同样使用固定维护者密钥；源码仓库不包含这些私钥。社区自行构建的 APK 需要使用自己的签名密钥，不能直接覆盖官方安装。
+官方 v1.1.0 Android APK 与 Windows 安装包使用维护者保存在本地的发布密钥签名；源码仓库不包含这些私钥。社区自行构建的 APK 需要使用自己的签名密钥，不能直接覆盖官方安装。
 
 ### 测试与验证
 
 ```bash
-npm run test:unit       # 20 个单元测试
+npm run test:unit       # 30 个单元测试
 npm run preview -- --host 127.0.0.1 --port 4173
 npm run test:ui         # 本地 UI 流程（读取公开博客、编辑、预览、备份等）
-npm run test:github     # 真实 GitHub 读写集成测试；会创建并删除一个临时私有仓库
-npm run screenshots     # 用演示数据重新生成 docs/screenshots
+npm run test:github     # 博客真实 GitHub 读写集成测试
+npm run test:site       # 个人站真实 GitHub 读写集成测试
+npm run screenshots     # 用演示数据重新生成博客工作区截图
+npm run screenshots:site # 读取真实个人站并重新生成个人站截图（需要 GITHUB_TOKEN）
 ```
 
-`test:ui`、`test:github`、`screenshots` 需要先启动 `npm run preview`。`test:github` 需要设置 `GITHUB_TOKEN`，并会使用该令牌创建一个临时私有仓库，测试完成后删除。不要在不信任的环境中运行它。
+`test:ui`、`test:github`、`test:site`、`screenshots`、`screenshots:site` 需要先启动 `npm run preview`。`test:ui` 可选设置 `GITHUB_TOKEN` 以避免匿名 API 限额；`test:github`、`test:site`、`screenshots:site` 需要设置 `GITHUB_TOKEN`，其中两个测试会分别创建和删除一个临时私有仓库。不要在不信任的环境中运行它们。
 
 Windows 构建脚本会：
 
@@ -206,16 +235,16 @@ Android 构建脚本会：
 ```text
 yunmo-blog-studio/
 ├─ src/                     # React + TypeScript Web 核心
-│  ├─ lib/                  # front matter、Markdown、GitHub API、同步算法
-│  ├─ store/                # Zustand 状态、IndexedDB、冲突与同步执行
-│  ├─ components/           # 设计系统与页面部件
-│  ├─ pages/                # 概览、文章、编辑器、分类标签、同步、设置
+│  ├─ lib/                  # front matter、Markdown、HTML 解析、GitHub API、同步算法
+│  ├─ store/                # 博客与个人站状态、两套 IndexedDB、冲突与同步执行
+│  ├─ components/           # 设计系统、站点切换与页面部件
+│  ├─ pages/                # 概览、文章、编辑器、分类标签、同步、设置、个人站工作区
 │  └─ styles/               # 纸张与墨色的设计系统
 ├─ electron/                # Windows 主进程与 preload
 ├─ android/                 # Android 原生 WebView 壳与资源
 ├─ installer/windows/       # NSIS 安装脚本与安装向导图片
 ├─ assets/                  # 应用图标与品牌资源
-├─ scripts/                 # 构建、图标生成、E2E 与截图脚本
+├─ scripts/                 # 构建、图标生成、双站点 E2E 与截图脚本
 ├─ tests/                   # 单元测试
 ├─ docs/                    # 设计文档与截图
 └─ .github/workflows/       # CI（单元测试 + Web 构建）
@@ -233,13 +262,14 @@ yunmo-blog-studio/
 
 ## 已知边界
 
-- 只管理 Markdown 文章与图片，不修改 Hexo 配置、主题、评论系统或生成产物。
+- 博客只管理 Markdown 文章与图片，不修改 Hexo 配置、主题、评论系统或生成产物；个人站当前以 HTML 页面为编辑单位，不提供 CSS / JS / 图片资源的可视化编辑。
+- 个人站当前支持修改、删除现有页面并同步；新增 HTML 页面需要在仓库中添加文件，并自行更新手记列表或导航入口。个人站编辑器不内嵌实时渲染预览，可通过「打开线上页面」查看已发布版本。
 - 分类为扁平列表；如果远端文章使用了嵌套分类，当前管理台会把它们展开为扁平分类。请先保留原始文件作为备份。
 - 不提供实时多人协作；冲突通过同步中心的显式选择解决。
 - Windows 安装程序未做商业代码签名，可能触发 SmartScreen。
 - 不提供自动更新；升级请下载新的安装包或 APK。
 - Android 依赖系统 WebView；极旧的 WebView 可能导致样式或脚本行为不一致。
-- 没有安装到真机 / Windows 机器的自动化测试；仓库包含 Web 与真实 GitHub API 的端到端验证，以及 APK、安装包的结构与签名校验。
+- 没有安装到真机 / Windows 机器的自动化测试；仓库包含 Web、双站点真实 GitHub API 的端到端验证，以及 APK、安装包的结构与签名校验。
 
 ## 设计文档
 
@@ -252,5 +282,5 @@ yunmo-blog-studio/
 ---
 
 <div align="center">
-  <sub>为「云墨宇宙」而作 · 记录技术、学习与思考</sub>
+  <sub>为「云墨宇宙」与「云墨个人站」而作 · 记录技术、学习与思考</sub>
 </div>

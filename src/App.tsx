@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { HashRouter, Route, Routes, useNavigate } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useStudioStore } from './store/studio';
 import { ToastProvider, useToast } from './components/Toast';
 import { AppShell } from './components/Layout';
@@ -11,11 +11,37 @@ import { Taxonomies } from './pages/Taxonomies';
 import { SyncCenter } from './pages/SyncCenter';
 import { Settings } from './pages/Settings';
 import { NotFound } from './pages/NotFound';
+import { StaticWorkspace } from './pages/StaticWorkspace';
 import { applyThemeToDocument, onDesktopMenu } from './lib/native';
 import { useSyncAction } from './hooks/useSyncAction';
 import { installBackHandler, installSaveBridge } from './lib/back';
+import { isStaticWorkspace, SITE_PAGES, SITE_SETTINGS } from './lib/workspaces';
 
 export default function App() {
+  return (
+    <HashRouter>
+      <ScrollToTop />
+      <ToastProvider>
+        <WorkspaceGate />
+      </ToastProvider>
+    </HashRouter>
+  );
+}
+
+function ScrollToTop() {
+  const location = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+  return null;
+}
+
+function WorkspaceGate() {
+  const location = useLocation();
+  return isStaticWorkspace(location.pathname) ? <StaticWorkspace /> : <BlogWorkspace />;
+}
+
+function BlogWorkspace() {
   const ready = useStudioStore((state) => state.ready);
   const settings = useStudioStore((state) => state.settings);
   const init = useStudioStore((state) => state.init);
@@ -59,21 +85,15 @@ export default function App() {
     return () => {
       window.removeEventListener('pagehide', handler);
       document.removeEventListener('visibilitychange', visibility);
+      void useStudioStore.getState().flushNow();
     };
   }, [ready]);
 
   if (!ready) return <BootScreen />;
-
-  return (
-    <ToastProvider>
-      <HashRouter>
-        <AppRoutes />
-      </HashRouter>
-    </ToastProvider>
-  );
+  return <BlogRoutes />;
 }
 
-function AppRoutes() {
+function BlogRoutes() {
   const navigate = useNavigate();
   const toast = useToast();
   const { run: sync } = useSyncAction();

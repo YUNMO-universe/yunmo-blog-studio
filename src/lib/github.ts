@@ -1,4 +1,4 @@
-import type { BlogSettings, RemoteTree, RemoteTreeEntry, RepoInfo } from '../types';
+import type { RemoteTree, RemoteTreeEntry, RepoConnection, RepoInfo } from '../types';
 import { normalizeDir, repoPath } from './paths';
 
 const API_BASE = 'https://api.github.com';
@@ -73,11 +73,11 @@ function getBaseHeaders(token: string | null): Record<string, string> {
 }
 
 export class GitHubClient {
-  readonly settings: BlogSettings;
+  readonly settings: RepoConnection;
   readonly token: string | null;
   private readonly fetchImpl: typeof fetch;
 
-  constructor(settings: BlogSettings, token: string | null, options: GitHubClientOptions = {}) {
+  constructor(settings: RepoConnection, token: string | null, options: GitHubClientOptions = {}) {
     this.settings = settings;
     this.token = token || null;
     this.fetchImpl = options.fetchImpl ?? fetch.bind(globalThis);

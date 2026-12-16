@@ -1,4 +1,6 @@
 export type PostStatus = 'draft' | 'published';
+export type ThemePreference = 'system' | 'light' | 'dark';
+export type SiteWorkspaceId = 'blog' | 'site';
 
 export type ConflictKind = 'modified' | 'deleted' | 'path-exists' | 'delete-modified';
 
@@ -40,16 +42,48 @@ export interface Post {
   source: 'local' | 'github' | 'backup';
 }
 
-export interface BlogSettings {
-  siteTitle: string;
-  siteUrl: string;
+export interface RepoConnection {
   repoOwner: string;
   repoName: string;
   branch: string;
+}
+
+export interface BlogSettings extends RepoConnection {
+  siteTitle: string;
+  siteUrl: string;
   postsDir: string;
   draftsDir: string;
   imagesDir: string;
-  theme: 'system' | 'light' | 'dark';
+  theme: ThemePreference;
+}
+
+/** Settings for a hand-written HTML site such as yunmo-site. */
+export interface StaticSettings extends RepoConnection {
+  siteTitle: string;
+  siteUrl: string;
+  notesDir: string;
+  theme: ThemePreference;
+}
+
+/** A single editable HTML document in a static site repository. */
+export interface StaticPage {
+  id: string;
+  /** Repository-relative path, e.g. index.html or notes/hello-yunmo.html. */
+  path: string;
+  title: string;
+  description: string;
+  content: string;
+  /** Local datetime without timezone, shaped as YYYY-MM-DDTHH:mm. */
+  updated: string;
+  dirty: boolean;
+  deleted: boolean;
+  remoteSha?: string;
+  lastSyncedAt?: string;
+  conflict?: PostConflict;
+  createdAt: string;
+  /** Bumped on each user edit so an in-flight sync never clears fresh local changes. */
+  localRev: number;
+  source: 'local' | 'github' | 'backup';
 }
 
 export interface SyncLog {
@@ -100,6 +134,22 @@ export interface PushAction {
   title: string;
   targetPath?: string;
   oldPath?: string;
+}
+
+export interface StaticPushAction {
+  pageId: string;
+  kind: 'create' | 'update' | 'delete';
+  title: string;
+  path: string;
+}
+
+export interface StaticPushSummary {
+  committed: number;
+  deleted: number;
+  conflicts: number;
+  commitSha?: string;
+  actions: StaticPushAction[];
+  nothingToDo: boolean;
 }
 
 export interface PullSummary {
