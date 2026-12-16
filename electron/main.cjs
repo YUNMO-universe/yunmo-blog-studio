@@ -23,7 +23,7 @@ const APP_ID = 'studio.yunmo.blog';
 const DEV_URL = process.env.VITE_DEV_SERVER_URL || '';
 const IS_DEV = Boolean(DEV_URL);
 const DIST_DIR = path.join(__dirname, '..', 'dist');
-const ICON_PATH = path.join(__dirname, '..', 'assets', 'icon.ico');
+const ICON_PATH = path.join(__dirname, '..', 'assets', 'icon-256.png');
 
 const CSP = [
   "default-src 'self'",
@@ -62,7 +62,11 @@ const MIME_TYPES = {
 };
 
 app.setName(APP_NAME);
-app.setPath('userData', path.join(app.getPath('appData'), 'YunmoBlogStudio'));
+const USER_DATA_DIR = path.join(app.getPath('appData'), 'YunmoBlogStudio');
+// Electron requires the directory to exist before setPath is called.
+fs.mkdirSync(USER_DATA_DIR, { recursive: true });
+app.setPath('userData', USER_DATA_DIR);
+app.setPath('sessionData', USER_DATA_DIR);
 
 protocol.registerSchemesAsPrivileged([
   {

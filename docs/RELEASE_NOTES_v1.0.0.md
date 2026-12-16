@@ -37,8 +37,8 @@
 ## 校验和
 
 ```text
-c2b44583be426999241e24a92908ce2d04ccdddcb54193b7f1d5d647139b68c9  YunmoBlogStudio-Setup-1.0.0-win-x64.exe
-0d77a95b8285694f8d9ad01d19f7d9d0b74b45fb690f04fb499c894cb77f1212  YunmoBlogStudio-1.0.0-win-x64-portable.zip
+53089be47f592c2497c3a881a58e4829cefd89bc6408cd96c5bb5400fa323497  YunmoBlogStudio-Setup-1.0.0-win-x64.exe
+3d026e645629b155292946da74dc7721c66ce3cfba3c0fb4e5031525b725d344  YunmoBlogStudio-1.0.0-win-x64-portable.zip
 779015266de7784b0370db151ee9812dc5378b4416fbf5e52995b2ad4f5c1ca0  YunmoBlogStudio-1.0.0-android.apk
 ```
 

@@ -68,6 +68,7 @@ async function prepareAsar() {
   await fsp.copyFile(path.join(root, 'electron', 'main.cjs'), path.join(stageDir, 'electron', 'main.cjs'));
   await fsp.copyFile(path.join(root, 'electron', 'preload.cjs'), path.join(stageDir, 'electron', 'preload.cjs'));
   await fsp.copyFile(path.join(root, 'assets', 'icon.ico'), path.join(stageDir, 'assets', 'icon.ico'));
+  await fsp.copyFile(path.join(root, 'assets', 'png', 'icon-256.png'), path.join(stageDir, 'assets', 'icon-256.png'));
   await fsp.copyFile(path.join(root, 'THIRD_PARTY_NOTICES.md'), path.join(stageDir, 'THIRD_PARTY_NOTICES.md'));
   await fsp.writeFile(
     path.join(stageDir, 'package.json'),
