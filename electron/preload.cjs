@@ -1,0 +1,32 @@
+'use strict';
+
+const { contextBridge, ipcRenderer } = require('electron');
+
+let appVersion = '1.0.0';
+try {
+  appVersion = ipcRenderer.sendSync('app:version') || appVersion;
+} catch {
+  // Use the fallback version when the main process is not ready.
+}
+
+let menuCallback = null;
+ipcRenderer.on('menu', (_event, payload) => {
+  if (menuCallback && payload && typeof payload.type === 'string') menuCallback({ type: payload.type });
+});
+
+contextBridge.exposeInMainWorld('yunmoDesktop', {
+  platform: process.platform,
+  version: String(appVersion),
+  readSecret: () => ipcRenderer.invoke('vault:read'),
+  writeSecret: (value) => ipcRenderer.invoke('vault:write', value),
+  deleteSecret: () => ipcRenderer.invoke('vault:delete'),
+  saveFile: (name, mime, base64) => ipcRenderer.invoke('file:save', { name, mime, base64 }),
+  openExternal: (url) => ipcRenderer.invoke('external:open', url),
+  setSystemBars: () => Promise.resolve(),
+  onMenu: (callback) => {
+    menuCallback = callback;
+  },
+  offMenu: () => {
+    menuCallback = null;
+  },
+});

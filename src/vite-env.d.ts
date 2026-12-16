@@ -1,0 +1,41 @@
+/// <reference types="vite/client" />
+
+interface AndroidNativeBridge {
+  getPlatform(): string;
+  getVersionName(): string;
+  readSecret(): string | null;
+  writeSecret(value: string): boolean;
+  deleteSecret(): boolean;
+  saveFile(name: string, mime: string, base64: string): string;
+  openExternal(url: string): void;
+  setSystemBars(dark: boolean): void;
+  shareText(text: string): void;
+}
+
+interface DesktopMenuEvent {
+  type: 'new-post' | 'sync' | 'settings' | 'about';
+}
+
+interface DesktopBridge {
+  platform: string;
+  version: string;
+  readSecret(): Promise<string | null>;
+  writeSecret(value: string): Promise<void>;
+  deleteSecret(): Promise<void>;
+  saveFile(name: string, mime: string, base64: string): Promise<{ ok: boolean; path?: string; canceled?: boolean; message?: string }>;
+  openExternal(url: string): Promise<void>;
+  setSystemBars(dark: boolean): Promise<void>;
+  onMenu(callback: (event: DesktopMenuEvent) => void): void;
+  offMenu(): void;
+}
+
+declare global {
+  interface Window {
+    YunmoNative?: AndroidNativeBridge;
+    yunmoDesktop?: DesktopBridge;
+    __yunmoHandleBack?: () => boolean;
+    __yunmoFlushSave?: () => void;
+  }
+}
+
+export {};

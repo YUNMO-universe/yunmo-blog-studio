@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="seal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#db775c"/>
+      <stop offset="1" stop-color="#ac3f2b"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(512 512) scale(0.82) translate(-512 -512)">
+    <text x="512" y="580" text-anchor="middle" dominant-baseline="middle" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif" font-size="650" font-weight="900" fill="#f5eddf">墨</text>
+    <circle cx="772" cy="790" r="72" fill="url(#seal)" stroke="#1c211b" stroke-width="15"/>
+    <circle cx="772" cy="790" r="26" fill="#f5eddf" fill-opacity=".85"/>
+  </g>
+</svg>
